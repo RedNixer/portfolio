@@ -1,0 +1,12 @@
+Template single page per attività locali
+=======================================
+Ogni cartella (pizzeria, pub, estetista, parrucchiera, idraulico) contiene index.html, style.css e script.js.
+Apri index.html nel browser per vederlo.
+
+Da personalizzare per ogni cliente (cerca e sostituisci in index.html):
+- nome attività, indirizzo "Via Roma 1, 00044 Frascati (RM)", P. IVA
+- telefono 06 1234 5678 e +390612345678, WhatsApp 393331234567, email info@esempio.it
+- testi, prezzi, orari (le righe con data-days / data-open comandano la scritta "Adesso siamo aperti":
+  giorni 0=domenica ... 6=sabato, orari in formato 09:00-13:00)
+- colori e font: variabili all'inizio di style.css
+- il blocco JSON-LD nell'head (serve a Google): stessi dati dell'attività
