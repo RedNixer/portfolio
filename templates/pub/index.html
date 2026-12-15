@@ -7,110 +7,116 @@
   <meta name="description" content="Pub a Frascati: birre alla spina, panini, taglieri e musica dal vivo il venerdì.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&amp;family=Barlow:wght@400;600;700&amp;family=Caveat:wght@600;700&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap">
+  <link rel="stylesheet" href="style.css?v=3">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BarOrPub","name":"The Old Barrel","telephone":"+39 06 1234 5678","address":{"@type":"PostalAddress","streetAddress":"Via Roma 1","postalCode":"00044","addressLocality":"Frascati","addressCountry":"IT"}}</script>
 </head>
 <body>
   <a class="skip" href="#contenuto">Vai al contenuto</a>
+
   <header class="top">
-    <a class="brand" href="#top">
-      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M14 6h20l3 8v20l-3 8H14l-3-8V14z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M11 17h26M11 31h26" stroke="currentColor" stroke-width="3"/></svg>
-      <span>The Old Barrel</span>
-    </a>
-    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav id="nav" aria-label="Principale">
-      <a href="#servizi">Menu</a>
-      <a href="#serate">Serate</a>
-      <a href="#chi-siamo">Chi siamo</a>
-      <a href="#orari">Orari</a>
-      <a href="#contatti">Contatti</a>
-    </nav>
+    <div class="wrap top-in">
+      <a class="brand" href="#top">The Old Barrel</a>
+      <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" aria-label="Principale">
+        <a href="#spine">Le spine</a>
+        <a href="#menu">Menu</a>
+        <a href="#serate">Serate</a>
+        <a href="#orari">Orari</a>
+        <a href="#contatti">Contatti</a>
+        <a class="nav-tel" href="tel:+390612345678">06 1234 5678</a>
+      </nav>
+    </div>
   </header>
+
   <main id="contenuto">
-    <section class="hero" id="top">
-      <div class="hero-in">
-        <p class="eyebrow">Pub e birreria · Frascati</p>
-        <h1>Birre alla spina, panini e musica dal vivo il venerdì</h1>
-        <p class="lead">Dodici spine, cucina aperta fino a mezzanotte e il tavolo grande per guardare le partite insieme.</p>
-        <ul class="hero-points">
-          <li><strong>12</strong><span>spine</span></li>
-          <li><strong>24:00</strong><span>cucina aperta</span></li>
-          <li><strong>Venerdì</strong><span>musica dal vivo</span></li>
-        </ul>
-        <p class="actions">
-          <a class="btn" href="tel:+390612345678">Prenota un tavolo: 06 1234 5678</a>
-          <a class="btn alt" href="https://wa.me/393331234567">Scrivi su WhatsApp</a>
-        </p>
-      </div>
-      <aside class="board" aria-label="Birre alla spina oggi">
-        <h2>Alla spina oggi</h2>
-        <ul>
-          <li><span>Bionda chiara</span><span class="dots" aria-hidden="true"></span><span>5,00 €</span></li>
-          <li><span>Rossa doppio malto</span><span class="dots" aria-hidden="true"></span><span>5,50 €</span></li>
-          <li><span>IPA</span><span class="dots" aria-hidden="true"></span><span>6,00 €</span></li>
-        </ul>
-        <p class="board-note">Le spine cambiano ogni settimana</p>
-      </aside>
+    <div class="foto" id="top">
+      <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=1600&amp;q=80&amp;auto=format&amp;fit=crop" alt="Il bancone del pub con le spine della birra" width="1600" height="900">
+    </div>
+
+    <section class="intro wrap">
+      <h1>Pub e birreria a Frascati</h1>
+      <p>Dodici birre alla spina, panini e taglieri, cucina aperta fino a mezzanotte. Il venerdì sera musica dal vivo, le partite importanti sul maxischermo al tavolo grande.</p>
+      <p>Per prenotare un tavolo chiama lo <a href="tel:+390612345678">06 1234 5678</a> oppure <a href="https://wa.me/393331234567">scrivici su WhatsApp</a>.</p>
     </section>
 
-    <section id="servizi" class="menu-sec">
-      <div class="sec-head">
-        <p class="eyebrow">Il menu</p>
-        <h2>Da bere e da mangiare</h2>
-      </div>
-      <div class="menu-grid">
-        <div class="menu-col">
+    <section id="spine" class="wrap">
+      <h2>Alla spina</h2>
+      <p>Le spine cambiano ogni settimana. Questa settimana trovi:</p>
+      <table class="listino">
+        <tbody>
+          <tr><td>Bionda chiara</td><td class="prezzo">5,00&nbsp;€</td></tr>
+          <tr><td>Rossa doppio malto</td><td class="prezzo">5,50&nbsp;€</td></tr>
+          <tr><td>IPA</td><td class="prezzo">6,00&nbsp;€</td></tr>
+        </tbody>
+      </table>
+      <p class="nota">Prezzi per il bicchiere da 0,4&nbsp;l. Chiedi al bancone cosa c'è di nuovo.</p>
+    </section>
+
+    <section id="menu" class="wrap">
+      <h2>Menu</h2>
+      <div class="due-colonne">
+        <div>
           <h3>Da bere</h3>
-          <dl class="list">
-            <div><dt>Birra alla spina 0,4 l</dt><dd class="d">bionda, rossa o IPA, cambiano ogni settimana</dd><dd class="p">5,00 €</dd></div>
-            <div><dt>Aperitivo</dt><dd class="d">una birra e un tagliere piccolo</dd><dd class="p">8,00 €</dd></div>
-          </dl>
+          <table class="listino">
+            <tbody>
+              <tr>
+                <td>Birra alla spina 0,4&nbsp;l<br><span class="desc">bionda, rossa o IPA, cambiano ogni settimana</span></td>
+                <td class="prezzo">5,00&nbsp;€</td>
+              </tr>
+              <tr>
+                <td>Aperitivo<br><span class="desc">una birra e un tagliere piccolo</span></td>
+                <td class="prezzo">8,00&nbsp;€</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-        <div class="menu-col">
+        <div>
           <h3>Da mangiare</h3>
-          <dl class="list">
-            <div><dt>Panino con hamburger</dt><dd class="d">manzo 200 g, cheddar, cipolla caramellata</dd><dd class="p">10,00 €</dd></div>
-            <div><dt>Patatine e salse</dt><dd class="d">fritte al momento, tre salse a scelta</dd><dd class="p">4,50 €</dd></div>
-            <div><dt>Tagliere per due</dt><dd class="d">salumi e formaggi locali, pane caldo</dd><dd class="p">16,00 €</dd></div>
-            <div><dt>Frittura mista</dt><dd class="d">olive ascolane, mozzarelline, anelli di cipolla</dd><dd class="p">9,00 €</dd></div>
-          </dl>
+          <table class="listino">
+            <tbody>
+              <tr>
+                <td>Panino con hamburger<br><span class="desc">manzo 200&nbsp;g, cheddar, cipolla caramellata</span></td>
+                <td class="prezzo">10,00&nbsp;€</td>
+              </tr>
+              <tr>
+                <td>Patatine e salse<br><span class="desc">fritte al momento, tre salse a scelta</span></td>
+                <td class="prezzo">4,50&nbsp;€</td>
+              </tr>
+              <tr>
+                <td>Tagliere per due<br><span class="desc">salumi e formaggi locali, pane caldo</span></td>
+                <td class="prezzo">16,00&nbsp;€</td>
+              </tr>
+              <tr>
+                <td>Frittura mista<br><span class="desc">olive ascolane, mozzarelline, anelli di cipolla</span></td>
+                <td class="prezzo">9,00&nbsp;€</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
+      <p class="nota">La cucina è aperta fino a mezzanotte.</p>
     </section>
 
-    <section id="serate" class="serate">
-      <div class="sec-head">
-        <p class="eyebrow">Al bancone e ai tavoli</p>
-        <h2>Le serate</h2>
-      </div>
-      <div class="serate-grid">
-        <article>
-          <p class="when">Venerdì sera</p>
-          <h3>Musica dal vivo</h3>
-          <p>Il venerdì sera suona una band diversa.</p>
-        </article>
-        <article>
-          <p class="when">Partite importanti</p>
-          <h3>Maxischermo</h3>
-          <p>Le partite importanti si vedono sul maxischermo, al tavolo grande.</p>
-        </article>
-        <article>
-          <p class="when">Ogni sera</p>
-          <h3>Cucina fino a mezzanotte</h3>
-          <p>Panini, taglieri e fritture fino a mezzanotte.</p>
-        </article>
+    <section id="serate" class="wrap">
+      <h2>Le serate</h2>
+      <div class="testo-foto">
+        <div>
+          <p><strong>Il venerdì sera</strong> suona una band diversa. Si comincia verso le dieci, l'ingresso è libero: se siete in tanti conviene prenotare il tavolo.</p>
+          <p><strong>Le partite importanti</strong> si vedono sul maxischermo, al tavolo grande in fondo alla sala.</p>
+          <p>Gli altri giorni il pub è tranquillo: una birra al bancone, un panino e via. Sostituisci questo testo con il programma vero del tuo locale.</p>
+        </div>
+        <img src="https://images.unsplash.com/photo-1436076863939-06870fe779c2?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Birre servite al tavolo durante una serata al pub" width="1200" height="800" loading="lazy">
       </div>
     </section>
 
-    <section id="chi-siamo" class="about">
-      <p class="eyebrow">Chi siamo</p>
-      <h2>Un pub di quartiere</h2>
-      <p class="about-text">Un pub di quartiere: si viene per la birra e si resta per le persone. Il venerdì sera suona una band diversa, le partite importanti si vedono sul maxischermo. Sostituisci questo testo con il tuo.</p>
+    <section id="chi-siamo" class="wrap">
+      <h2>Chi siamo</h2>
+      <p>Un pub di quartiere: si viene per la birra e si resta per le persone. Sostituisci questo testo con la storia vera del locale: da quando siete aperti, chi c'è dietro al bancone, cosa vi piace fare.</p>
     </section>
 
-    <div class="info-grid">
-      <section id="orari" class="panel">
+    <div class="wrap due-colonne info">
+      <section id="orari">
         <h2>Orari</h2>
         <p id="stato" aria-live="polite"></p>
         <ul class="hours" id="hours">
@@ -119,22 +125,26 @@
           <li data-days="1" data-open=""><span>Lunedì</span><span>chiuso</span></li>
         </ul>
       </section>
-      <section id="contatti" class="panel">
+      <section id="contatti">
         <h2>Dove siamo</h2>
         <address>
           <p>Via Roma 1, 00044 Frascati (RM)<br>
           Telefono: <a href="tel:+390612345678">06 1234 5678</a><br>
+          WhatsApp: <a href="https://wa.me/393331234567">333 123 4567</a><br>
           Email: <a href="mailto:info@esempio.it">info@esempio.it</a></p>
         </address>
-        <p class="actions"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Roma+1+Frascati">Apri in Google Maps</a></p>
+        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Via+Roma+1+Frascati">Apri in Google Maps</a></p>
       </section>
     </div>
   </main>
+
   <footer>
-    <p class="foot-brand">The Old Barrel</p>
-    <p>The Old Barrel – P. IVA 00000000000</p>
-    <p>Sito realizzato da <a href="https://rednixer.github.io/portfolio/">RedNixer</a></p>
+    <div class="wrap">
+      <p>The Old Barrel · Via Roma 1, 00044 Frascati (RM) · <a href="tel:+390612345678">06 1234 5678</a></p>
+      <p>P. IVA 00000000000 · Sito realizzato da <a href="https://rednixer.github.io/portfolio/">RedNixer</a></p>
+    </div>
   </footer>
-  <script src="script.js?v=2"></script>
+
+  <script src="script.js?v=3"></script>
 </body>
 </html>

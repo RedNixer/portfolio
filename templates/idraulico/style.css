@@ -1,128 +1,203 @@
-:root{
-  --pad:max(20px,calc((100% - 1120px)/2));
-  --navy:#0b1e3a; --navy2:#102a4d; --ink:#12233d; --muted:#4a5a70;
-  --yellow:#ffc400; --yellow-dark:#e6ad00; --bg:#ffffff; --soft:#eef2f7; --line:#d5dce6;
-  --fh:Archivo,Arial,sans-serif; --fb:Archivo,system-ui,sans-serif;
+/* Idraulico Rossi - foglio di stile */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: #fff;
+  color: #222;
+  font-family: Lato, Arial, Helvetica, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:18px;line-height:1.6;overflow-x:hidden}
-img,svg,iframe{max-width:100%}
-a{color:inherit}
-.skip{position:absolute;left:8px;top:-80px;z-index:60;padding:10px 14px;background:var(--yellow);color:var(--navy);font-weight:700}
-.skip:focus{top:8px}
-:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.wrap { max-width: 1000px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+a { color: #14508c; }
+img { max-width: 100%; height: auto; display: block; }
+figure { margin: 0; }
 
-/* header navy con striscia sicurezza */
-.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:10px var(--pad);background:var(--navy);color:#fff}
-.top::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:repeating-linear-gradient(45deg,var(--yellow) 0 14px,var(--navy) 14px 28px)}
-.brand{display:inline-flex;align-items:center;gap:9px;font-family:var(--fh);font-weight:800;font-size:20px;text-decoration:none;white-space:nowrap}
-.brand strong{color:var(--yellow)}
-.brand-icon{width:26px;height:26px;color:var(--yellow);flex:none}
-.top-call{margin-left:auto;font-weight:800;color:var(--yellow);text-decoration:none;white-space:nowrap;padding:10px 4px}
-nav{display:flex;gap:2px}
-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 11px;text-decoration:none;font-weight:600}
-nav a:hover{color:var(--yellow)}
-.menu-btn{display:none;min-height:44px;padding:0 16px;border:2px solid var(--yellow);border-radius:6px;background:none;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.skip { position: absolute; left: 8px; top: -80px; z-index: 50; padding: 10px 14px; background: #14508c; color: #fff; }
+.skip:focus { top: 8px; }
+:focus-visible { outline: 3px solid #f2b705; outline-offset: 2px; }
 
-section{padding:64px var(--pad);scroll-margin-top:76px}
-section.band{background:var(--soft)}
-h1,h2,h3{font-family:var(--fh);line-height:1.08;margin:0 0 .5em}
-h1{font-size:clamp(36px,6vw,66px);font-weight:900;letter-spacing:-.5px;max-width:15ch}
-h2{font-size:clamp(28px,4vw,42px);font-weight:800}
-h3{font-size:20px;font-weight:800}
-p{max-width:62ch}
-.kicker{margin:0 0 6px;font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8a6d00}
-
-/* hero scura */
-.hero{background:linear-gradient(150deg,var(--navy) 55%,var(--navy2));color:#fff;padding:clamp(52px,8vw,100px) var(--pad) clamp(44px,7vw,84px)}
-.badge{display:inline-flex;align-items:center;gap:9px;max-width:100%;line-height:1.35;margin:0 0 22px;padding:8px 16px;border:2px solid var(--yellow);border-radius:999px;color:var(--yellow);font-weight:800;font-size:15.5px}
-.badge .dot{width:10px;height:10px;border-radius:50%;background:var(--yellow);flex:none;animation:pulse 1.6s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-.lead{font-size:21px;color:#d7e1ef;margin:0}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:12px 26px;border:2px solid var(--yellow);border-radius:8px;background:var(--yellow);color:var(--navy);font-weight:800;font-size:18px;text-decoration:none}
-.btn svg{width:22px;height:22px;flex:none}
-.btn:hover{background:var(--yellow-dark);border-color:var(--yellow-dark)}
-.btn.alt{background:transparent;color:#fff;border-color:#fff}
-.btn.alt:hover{border-color:var(--yellow);color:var(--yellow);background:transparent}
-.btn.alt.dark{color:var(--navy);border-color:var(--navy)}
-.btn.alt.dark:hover{color:var(--navy);background:var(--yellow);border-color:var(--yellow)}
-
-/* fascia fiducia */
-.trust{background:var(--yellow);color:var(--navy);padding:0 var(--pad)}
-.trust ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.trust li{padding:20px 18px 20px 0;display:flex;flex-direction:column;gap:2px}
-.trust li+li{padding-left:18px;border-left:2px solid rgba(11,30,58,.25)}
-.trust strong{font-family:var(--fh);font-size:19px;font-weight:900;line-height:1.2}
-.trust span{font-size:15px;font-weight:600}
-
-/* card interventi */
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
-.card{background:#fff;border:2px solid var(--line);border-top:6px solid var(--navy);border-radius:10px;padding:24px 22px;display:flex;flex-direction:column;gap:4px}
-.card:hover{border-color:var(--navy)}
-.card .icon{width:40px;height:40px;color:var(--navy);background:var(--yellow);border-radius:8px;padding:7px;margin-bottom:12px}
-.card h3{margin:0}
-.card p{margin:0;color:var(--muted);font-size:16px}
-.card .price{margin-top:auto;padding-top:16px;font-family:var(--fh);font-size:21px;font-weight:900;color:var(--ink)}
-.card .price::before{content:"";display:block;width:34px;height:4px;background:var(--yellow);margin-bottom:10px}
-
-/* chi siamo + zone */
-.split{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:36px;align-items:start}
-.zones{background:var(--navy);color:#fff;border-radius:10px;padding:24px}
-.zones h3{color:var(--yellow)}
-.zones ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.zones li{border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:6px 14px;font-weight:600;font-size:15.5px}
-
-/* orari */
-.hours-card{max-width:560px;background:#fff;border:2px solid var(--line);border-left:8px solid var(--yellow);border-radius:10px;padding:24px}
-#stato{margin:0;font-family:var(--fh);font-size:22px;font-weight:900;color:var(--navy)}
-.hours{list-style:none;margin:14px 0 0;padding:0}
-.hours li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line);font-weight:700}
-.hours-note{margin:14px 0 0;color:var(--muted);font-size:16px}
-
-/* contatti */
-.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:36px;align-items:start}
-address{font-style:normal;font-size:19px}
-address a{font-weight:800}
-.map iframe{display:block;width:100%;height:340px;border:2px solid var(--line);border-radius:10px;background:#fff}
-
-footer{background:var(--navy);color:#c9d5e6;padding:30px var(--pad);font-size:15px}
-footer p{margin:4px 0}
-footer a{color:var(--yellow);font-weight:700}
-
-/* barra chiama fissa su telefono */
-.callbar{display:none}
-
-@media (max-width:900px){
-  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .trust ul{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .trust li:nth-child(3){border-left:0;padding-left:0}
-  .split,.contact-grid{grid-template-columns:1fr}
+/* Intestazione */
+.top { border-bottom: 4px solid #14508c; }
+.top-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 16px;
+  padding-bottom: 16px;
 }
-@media (max-width:720px){
-  body{padding-bottom:64px}
-  .top-call{display:none}
-  .menu-btn{display:block;margin-left:auto}
-  nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;padding:10px var(--pad) 18px;background:var(--navy)}
-  nav.open{display:flex}
-  nav a{min-height:52px;font-size:18px;border-top:1px solid rgba(255,255,255,.18)}
-  section{padding:46px var(--pad)}
-  .cards{grid-template-columns:1fr}
-  .actions .btn{flex:1 1 100%}
-  .badge{font-size:14.5px}
-  .callbar{display:grid;grid-template-columns:1.4fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:40;box-shadow:0 -4px 18px rgba(11,30,58,.35)}
-  .callbar a{display:flex;align-items:center;justify-content:center;min-height:64px;font-family:var(--fh);font-size:18px;font-weight:900;text-decoration:none}
-  .callbar-call{background:var(--yellow);color:var(--navy)}
-  .callbar-wa{background:var(--navy);color:#fff}
+.brand {
+  color: #0d355e;
+  font-size: 30px;
+  font-weight: 900;
+  text-decoration: none;
+  line-height: 1.1;
 }
-@media (max-width:420px){
-  .trust ul{grid-template-columns:1fr}
-  .trust li{padding:14px 0}
-  .trust li+li{border-left:0;padding-left:0;border-top:2px solid rgba(11,30,58,.25)}
-  .brand{font-size:18px}
+.top-phone { margin: 0; text-align: right; }
+.top-phone span { display: block; font-size: 14px; color: #555; }
+.top-phone a {
+  color: #b3001b;
+  font-size: 32px;
+  font-weight: 900;
+  text-decoration: none;
+  white-space: nowrap;
+  line-height: 1.1;
 }
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .badge .dot{animation:none}
+.menu-btn {
+  display: none;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #14508c;
+  background: #fff;
+  color: #14508c;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+nav { background: #14508c; }
+.nav-in { display: flex; flex-wrap: wrap; }
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 12px 18px 12px 0;
+  margin-right: 18px;
+}
+nav a:hover { text-decoration: underline; }
+
+/* Contenuto */
+main section { padding: 34px 0 6px; scroll-margin-top: 16px; }
+h1 { font-size: 38px; line-height: 1.15; color: #0d355e; margin: 6px 0 12px; }
+h2 {
+  font-size: 27px;
+  color: #0d355e;
+  margin: 0 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #14508c;
+}
+p { margin: 0 0 16px; max-width: 70ch; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 24px; }
+.btn {
+  display: inline-block;
+  padding: 13px 22px;
+  font-weight: 900;
+  font-size: 18px;
+  text-decoration: none;
+  border: 1px solid #999;
+}
+.btn-call { background: #f2b705; border-color: #c99700; color: #1a1a1a; }
+.btn-wa { background: #1e9e4f; border-color: #177a3c; color: #fff; }
+.btn-map { background: #14508c; border-color: #0d355e; color: #fff; }
+.btn:hover { text-decoration: underline; }
+
+.photo img { width: 100%; }
+.intro .photo img { aspect-ratio: 16 / 8; object-fit: cover; }
+
+/* Elenco interventi */
+.list { margin: 0 0 18px; }
+.list > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 24px;
+  padding: 13px 0;
+  border-bottom: 1px solid #ddd;
+}
+.list dt { font-weight: 900; font-size: 18px; color: #0d355e; }
+.list dd { margin: 0; }
+.list .d { grid-column: 1; color: #555; }
+.list .p {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+  font-weight: 900;
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+/* Chi siamo */
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+.about .photo img { aspect-ratio: 4 / 3; object-fit: cover; }
+
+/* Orari */
+#stato { font-weight: 900; color: #177a3c; }
+.hours { list-style: none; margin: 0 0 16px; padding: 0; max-width: 520px; }
+.hours li {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 10px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Contatti */
+address { font-style: normal; }
+.map iframe { width: 100%; height: 340px; border: 1px solid #ccc; display: block; }
+#contatti { padding-bottom: 40px; }
+
+/* Piede di pagina */
+footer {
+  background: #0d355e;
+  color: #dbe6f2;
+  padding: 22px 0;
+  font-size: 15px;
+}
+footer p { margin: 0 0 6px; max-width: none; }
+footer a { color: #fff; }
+
+/* Barra fissa sul telefono */
+.callbar { display: none; }
+
+@media (max-width: 720px) {
+  body { padding-bottom: 60px; font-size: 16px; }
+  .top-in { flex-wrap: wrap; padding-top: 12px; padding-bottom: 12px; }
+  .brand { font-size: 24px; }
+  .top-phone { order: 3; width: 100%; text-align: left; }
+  .top-phone a { font-size: 30px; }
+  .menu-btn { display: block; }
+  nav { display: none; }
+  nav.open { display: block; }
+  .nav-in { flex-direction: column; padding-top: 6px; padding-bottom: 6px; }
+  nav a { padding: 12px 0; margin-right: 0; border-bottom: 1px solid #2a639c; }
+  nav a:last-child { border-bottom: 0; }
+  h1 { font-size: 30px; }
+  h2 { font-size: 24px; }
+  main section { padding-top: 26px; }
+  .actions { flex-direction: column; }
+  .btn { text-align: center; }
+  .intro .photo img { aspect-ratio: 4 / 3; }
+  .about { grid-template-columns: 1fr; gap: 18px; }
+  .list .p { font-size: 16px; }
+  .map iframe { height: 280px; }
+  .callbar {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    height: 60px;
+  }
+  .callbar a {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    font-weight: 900;
+    text-decoration: none;
+  }
+  .callbar-call { background: #f2b705; color: #1a1a1a; }
+  .callbar-wa { background: #1e9e4f; color: #fff; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }

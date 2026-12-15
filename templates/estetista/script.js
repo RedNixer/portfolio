@@ -16,7 +16,7 @@
 
   // "Adesso siamo aperti / chiusi" in base agli orari della lista
   var stato = document.getElementById('stato');
-  var rows = document.querySelectorAll('#hours li');
+  var rows = document.querySelectorAll('#hours tr');
   if (stato && rows.length) {
     var now = new Date();
     var day = now.getDay();

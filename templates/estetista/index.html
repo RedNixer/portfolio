@@ -7,98 +7,116 @@
   <meta name="description" content="Centro estetico a Frascati: trattamenti viso e corpo, ceretta, manicure e ricostruzione unghie su appuntamento.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Jost:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap">
+  <link rel="stylesheet" href="style.css?v=3">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BeautySalon","name":"Centro Estetico Aurora","telephone":"+39 06 1234 5678","address":{"@type":"PostalAddress","streetAddress":"Via Roma 1","postalCode":"00044","addressLocality":"Frascati","addressCountry":"IT"}}</script>
 </head>
 <body>
   <a class="skip" href="#contenuto">Vai al contenuto</a>
+
   <header class="top">
-    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Centro Estetico <em>Aurora</em></a>
-    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <div class="wrap top-in">
+      <a class="brand" href="#top">Centro Estetico Aurora</a>
+      <p class="top-tel">Per appuntamenti: <a href="tel:+390612345678">06 1234 5678</a></p>
+      <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    </div>
     <nav id="nav" aria-label="Principale">
-      <a href="#servizi">Trattamenti</a>
-      <a href="#chi-siamo">Chi siamo</a>
-      <a href="#orari">Orari</a>
-      <a href="#contatti">Contatti</a>
+      <div class="wrap nav-in">
+        <a href="#top">Home</a>
+        <a href="#servizi">Trattamenti e prezzi</a>
+        <a href="#chi-siamo">Chi siamo</a>
+        <a href="#orari">Orari</a>
+        <a href="#contatti">Contatti</a>
+      </div>
     </nav>
   </header>
+
   <main id="contenuto">
-    <section class="hero" id="top">
-      <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 320 420" role="presentation" focusable="false">
-          <path class="arch a1" d="M40 420 V170 a120 120 0 0 1 240 0 V420"/>
-          <path class="arch a2" d="M75 420 V185 a85 85 0 0 1 170 0 V420"/>
-          <circle class="sun" cx="160" cy="180" r="42"/>
-          <path class="leaf" d="M160 420 C160 340 150 300 118 262 C160 268 182 300 182 348 C182 384 172 406 160 420Z"/>
-          <path class="leaf l2" d="M160 420 C166 356 184 322 214 296 C216 340 198 392 160 420Z"/>
-          <path class="stem" d="M160 420 V300"/>
-        </svg>
-      </div>
-      <div class="hero-in">
-        <p class="eyebrow">Centro estetico · Frascati</p>
-        <h1>Un'ora per te,<br><em>con calma</em> e senza fretta</h1>
-        <p class="lead">Trattamenti viso e corpo, ceretta e manicure, solo su appuntamento.</p>
-        <p class="actions">
-          <a class="btn" href="tel:+390612345678">Prenota al 06 1234 5678</a>
-          <a class="btn alt" href="https://wa.me/393331234567">Scrivi su WhatsApp</a>
-        </p>
-      </div>
+    <div class="foto" id="top">
+      <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=1600&amp;q=80&amp;auto=format&amp;fit=crop" alt="Massaggio rilassante in cabina" width="1600" height="900">
+    </div>
+
+    <section class="wrap intro">
+      <h1>Centro estetico a Frascati, solo su appuntamento</h1>
+      <p>Siamo un piccolo centro estetico in Via Roma, a due minuti dalla stazione di Frascati. Facciamo trattamenti viso e corpo, ceretta, manicure e ricostruzione unghie.</p>
+      <p>Lavoriamo solo su appuntamento, così in cabina ci sei solo tu e non devi aspettare. Per prenotare chiama lo <a href="tel:+390612345678">06 1234 5678</a> oppure scrivici su <a href="https://wa.me/393331234567">WhatsApp</a>.</p>
     </section>
 
-    <section id="servizi" class="listino">
-      <p class="eyebrow center">Listino</p>
-      <h2>Trattamenti</h2>
-      <dl class="list">
-        <div><dt>Pulizia viso</dt><dd class="dots" aria-hidden="true"></dd><dd class="p">45 €</dd><dd class="d">60 minuti, con maschera finale</dd></div>
-        <div><dt>Manicure</dt><dd class="dots" aria-hidden="true"></dd><dd class="p">da 18 €</dd><dd class="d">smalto classico o semipermanente</dd></div>
-        <div><dt>Ceretta gambe</dt><dd class="dots" aria-hidden="true"></dd><dd class="p">da 20 €</dd><dd class="d">intere o mezze, cera tiepida</dd></div>
-        <div><dt>Massaggio schiena</dt><dd class="dots" aria-hidden="true"></dd><dd class="p">30 €</dd><dd class="d">30 minuti</dd></div>
-        <div><dt>Trattamento corpo</dt><dd class="dots" aria-hidden="true"></dd><dd class="p">50 €</dd><dd class="d">scrub e crema idratante</dd></div>
-        <div><dt>Ricostruzione unghie</dt><dd class="dots" aria-hidden="true"></dd><dd class="p">40 €</dd><dd class="d">gel, prima applicazione</dd></div>
-      </dl>
+    <section class="wrap" id="servizi">
+      <h2>Trattamenti e prezzi</h2>
+      <table class="listino">
+        <tbody>
+          <tr>
+            <td><strong>Pulizia viso</strong><br><span>60 minuti, con maschera finale</span></td>
+            <td class="prezzo">45 €</td>
+          </tr>
+          <tr>
+            <td><strong>Manicure</strong><br><span>smalto classico o semipermanente</span></td>
+            <td class="prezzo">da 18 €</td>
+          </tr>
+          <tr>
+            <td><strong>Ceretta gambe</strong><br><span>intere o mezze, cera tiepida</span></td>
+            <td class="prezzo">da 20 €</td>
+          </tr>
+          <tr>
+            <td><strong>Massaggio schiena</strong><br><span>30 minuti</span></td>
+            <td class="prezzo">30 €</td>
+          </tr>
+          <tr>
+            <td><strong>Trattamento corpo</strong><br><span>scrub e crema idratante</span></td>
+            <td class="prezzo">50 €</td>
+          </tr>
+          <tr>
+            <td><strong>Ricostruzione unghie</strong><br><span>gel, prima applicazione</span></td>
+            <td class="prezzo">40 €</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="nota">I prezzi possono variare in base al tipo di pelle e al lavoro da fare: te lo diciamo sempre prima di iniziare. Se non trovi il trattamento che cerchi, chiamaci e chiedi pure.</p>
     </section>
 
-    <section id="chi-siamo" class="about">
-      <div class="about-in">
-        <p class="eyebrow">Chi siamo</p>
-        <h2>Una sola cabina,<br>tutto il tempo per te</h2>
-        <p>Un piccolo centro con una sola cabina: ogni cliente ha il suo tempo e la sua stanza. Sostituisci questo testo con la tua storia e le tue qualifiche.</p>
-      </div>
+    <section class="wrap" id="chi-siamo">
+      <h2>Chi siamo</h2>
+      <img class="foto-lato" src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="La cabina trattamenti del centro" width="1200" height="800" loading="lazy">
+      <p>Il centro ha una sola cabina, quindi ogni cliente ha il suo tempo e la sua stanza, senza gente che entra ed esce.</p>
+      <p>Sostituisci questo testo con la tua storia: da quanto fai questo lavoro, che corsi hai fatto, che prodotti usi. Due o tre righe bastano, le clienti vogliono sapere chi le tratta.</p>
+      <p>Se è la prima volta che vieni, arriva cinque minuti prima: facciamo due chiacchiere su cosa ti serve e poi iniziamo.</p>
     </section>
 
-    <section id="orari" class="orari">
-      <p class="eyebrow center">Quando</p>
-      <h2>Orari</h2>
+    <section class="wrap" id="orari">
+      <h2>Orari di apertura</h2>
       <p id="stato" aria-live="polite"></p>
-      <ul class="hours" id="hours">
-        <li data-days="2,3,4,5" data-open="09:00-13:00,15:00-19:30"><span>Martedì – Venerdì</span><span class="dots" aria-hidden="true"></span><span>9–13 e 15–19:30</span></li>
-        <li data-days="6" data-open="09:00-17:00"><span>Sabato</span><span class="dots" aria-hidden="true"></span><span>9–17</span></li>
-        <li data-days="0,1" data-open=""><span>Domenica e lunedì</span><span class="dots" aria-hidden="true"></span><span>chiuso</span></li>
-      </ul>
+      <table class="orari">
+        <tbody id="hours">
+          <tr data-days="2,3,4,5" data-open="09:00-13:00,15:00-19:30"><td>Martedì – Venerdì</td><td>9:00–13:00 e 15:00–19:30</td></tr>
+          <tr data-days="6" data-open="09:00-17:00"><td>Sabato</td><td>9:00–17:00</td></tr>
+          <tr data-days="0,1" data-open=""><td>Domenica e lunedì</td><td>chiuso</td></tr>
+        </tbody>
+      </table>
+      <p class="nota">Il sabato mattina si riempie in fretta, meglio prenotare qualche giorno prima.</p>
     </section>
 
-    <section id="contatti" class="contatti">
-      <div class="contatti-in">
-        <p class="eyebrow">Dove siamo</p>
-        <h2>Passa a trovarci</h2>
-        <address>
-          <p>Via Roma 1, 00044 Frascati (RM)<br>
-          Telefono: <a href="tel:+390612345678">06 1234 5678</a><br>
-          Email: <a href="mailto:info@esempio.it">info@esempio.it</a></p>
-        </address>
-        <p class="actions">
-          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Roma+1+Frascati">Apri in Google Maps</a>
-          <a class="btn alt" href="https://wa.me/393331234567">WhatsApp</a>
-        </p>
-      </div>
+    <section class="wrap" id="contatti">
+      <h2>Contatti</h2>
+      <address>
+        <p>Centro Estetico Aurora<br>
+        Via Roma 1, 00044 Frascati (RM)<br>
+        Telefono: <a href="tel:+390612345678">06 1234 5678</a><br>
+        WhatsApp: <a href="https://wa.me/393331234567">333 123 4567</a><br>
+        Email: <a href="mailto:info@esempio.it">info@esempio.it</a></p>
+      </address>
+      <p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Roma+1+Frascati">Apri in Google Maps</a></p>
+      <p class="nota">Siamo vicino alla stazione, in zona a traffico limitato la sera: il parcheggio più comodo è quello di Piazza Roma.</p>
     </section>
   </main>
+
   <footer>
-    <p class="foot-brand">Centro Estetico <em>Aurora</em></p>
-    <p>Centro Estetico Aurora – P. IVA 00000000000</p>
-    <p>Sito realizzato da <a href="https://rednixer.github.io/portfolio/">RedNixer</a></p>
+    <div class="wrap">
+      <p>Centro Estetico Aurora – Via Roma 1, 00044 Frascati (RM) – Tel. 06 1234 5678 – P. IVA 00000000000</p>
+      <p>Sito realizzato da <a href="https://rednixer.github.io/portfolio/">RedNixer</a></p>
+    </div>
   </footer>
-  <script src="script.js?v=2"></script>
+
+  <script src="script.js?v=3"></script>
 </body>
 </html>

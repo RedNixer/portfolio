@@ -7,156 +7,134 @@
   <meta name="description" content="Idraulico a Frascati e Castelli Romani: perdite, scarichi, caldaie e bagni. Pronto intervento anche di notte.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;display=swap">
+  <link rel="stylesheet" href="style.css?v=3">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Plumber","name":"Idraulico Rossi","telephone":"+39 06 1234 5678","address":{"@type":"PostalAddress","streetAddress":"Via Roma 1","postalCode":"00044","addressLocality":"Frascati","addressCountry":"IT"}}</script>
 </head>
 <body>
   <a class="skip" href="#contenuto">Vai al contenuto</a>
+
   <header class="top">
-    <a class="brand" href="#top">
-      <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18v3h3l5.7-5.7a4.5 4.5 0 0 0 6-6l-3 3-2.5-.5-.5-2.5 3-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-      <span>Idraulico <strong>Rossi</strong></span>
-    </a>
-    <a class="top-call" href="tel:+390612345678">06 1234 5678</a>
-    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <div class="wrap top-in">
+      <a class="brand" href="#top">Idraulico Rossi</a>
+      <p class="top-phone">
+        <span>Pronto intervento 24 ore su 24</span>
+        <a href="tel:+390612345678">06 1234 5678</a>
+      </p>
+      <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    </div>
     <nav id="nav" aria-label="Principale">
-      <a href="#servizi">Interventi</a>
-      <a href="#chi-siamo">Chi siamo</a>
-      <a href="#orari">Orari</a>
-      <a href="#contatti">Contatti</a>
+      <div class="wrap nav-in">
+        <a href="#servizi">Interventi e prezzi</a>
+        <a href="#chi-siamo">Chi siamo</a>
+        <a href="#orari">Orari</a>
+        <a href="#contatti">Contatti</a>
+      </div>
     </nav>
   </header>
-  <main id="contenuto">
-    <section class="hero" id="top">
-      <div class="hero-in">
-        <p class="badge"><span class="dot" aria-hidden="true"></span> Pronto intervento anche di notte e nei festivi</p>
-        <h1>Idraulico a Frascati e Castelli Romani</h1>
-        <p class="lead">Perdite, scarichi otturati, caldaie e bagni nuovi. Ti richiamo entro un'ora.</p>
-        <p class="actions">
-          <a class="btn btn-call" href="tel:+390612345678">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-            Chiama ora: 06 1234 5678
-          </a>
-          <a class="btn alt" href="https://wa.me/393331234567">Scrivi su WhatsApp</a>
-        </p>
-      </div>
-    </section>
 
-    <div class="trust" aria-label="Perché chiamarmi">
-      <ul>
-        <li><strong>24 ore su 24</strong><span>reperibile tutti i giorni</span></li>
-        <li><strong>Richiamo entro un'ora</strong><span>al telefono rispondo io</span></li>
-        <li><strong>Frascati e dintorni</strong><span>Grottaferrata, Monte Porzio, Rocca Priora</span></li>
-        <li><strong>Preventivo gratuito</strong><span>per il bagno nuovo</span></li>
-      </ul>
-    </div>
+  <main id="contenuto" class="wrap">
+    <section class="intro" id="top">
+      <h1>Idraulico a Frascati e Castelli Romani</h1>
+      <p>Perdite, scarichi otturati, caldaie e bagni nuovi. Lavoro da solo e al telefono rispondo sempre io: se non rispondo subito, ti richiamo entro un'ora.</p>
+      <p class="actions">
+        <a class="btn btn-call" href="tel:+390612345678">Chiama ora: 06 1234 5678</a>
+        <a class="btn btn-wa" href="https://wa.me/393331234567">Scrivi su WhatsApp</a>
+      </p>
+      <figure class="photo">
+        <img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=1600&amp;q=80&amp;auto=format&amp;fit=crop" alt="Idraulico al lavoro su un tubo sotto il lavandino" width="1600" height="900">
+      </figure>
+    </section>
 
     <section id="servizi">
-      <p class="kicker">Cosa faccio</p>
-      <h2>Interventi</h2>
-      <div class="cards">
-        <article class="card">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c3.5 4.2 6 7.6 6 10.5a6 6 0 1 1-12 0C6 10.6 8.5 7.2 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          <h3>Perdite e infiltrazioni</h3>
-          <p>ricerca della perdita e riparazione</p>
-          <p class="price">da 60 €</p>
-        </article>
-        <article class="card">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8c2.5-2 5-2 7.5 0s5 2 7.5 0 3-1.6 3-1.6M3 13c2.5-2 5-2 7.5 0s5 2 7.5 0 3-1.6 3-1.6M3 18c2.5-2 5-2 7.5 0s5 2 7.5 0 3-1.6 3-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          <h3>Scarichi otturati</h3>
-          <p>lavandino, bagno, colonna</p>
-          <p class="price">da 70 €</p>
-        </article>
-        <article class="card">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c1 3-2 4.5-2 7a4 4 0 0 0 8 0c0-1.5-.5-2.6-1.4-4-.3 1-.9 1.7-1.6 2C15.4 6 14 4.2 12 3zM12 21a6.5 6.5 0 0 1-6.5-6.5c0-2 1-3.8 2.2-5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <h3>Caldaie e scaldabagni</h3>
-          <p>controllo, manutenzione, sostituzione</p>
-          <p class="price">preventivo</p>
-        </article>
-        <article class="card">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18v3h3l5.7-5.7a4.5 4.5 0 0 0 6-6l-3 3-2.5-.5-.5-2.5 3-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-          <h3>Rubinetti e sanitari</h3>
-          <p>sostituzione e montaggio</p>
-          <p class="price">da 50 €</p>
-        </article>
-        <article class="card">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-2zM6 12V6a2 2 0 0 1 4 0M7 21l-1 1M17 21l1 1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <h3>Bagno nuovo</h3>
-          <p>dal rifacimento all'installazione</p>
-          <p class="price">preventivo gratuito</p>
-        </article>
-        <article class="card">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          <h3>Sopralluogo</h3>
-          <p>a Frascati e nei comuni vicini</p>
-          <p class="price">30 €</p>
-        </article>
-      </div>
+      <h2>Interventi e prezzi</h2>
+      <dl class="list">
+        <div>
+          <dt>Perdite e infiltrazioni</dt>
+          <dd class="d">ricerca della perdita e riparazione</dd>
+          <dd class="p">da 60 €</dd>
+        </div>
+        <div>
+          <dt>Scarichi otturati</dt>
+          <dd class="d">lavandino, bagno, colonna</dd>
+          <dd class="p">da 70 €</dd>
+        </div>
+        <div>
+          <dt>Caldaie e scaldabagni</dt>
+          <dd class="d">controllo, manutenzione, sostituzione</dd>
+          <dd class="p">preventivo</dd>
+        </div>
+        <div>
+          <dt>Rubinetti e sanitari</dt>
+          <dd class="d">sostituzione e montaggio</dd>
+          <dd class="p">da 50 €</dd>
+        </div>
+        <div>
+          <dt>Bagno nuovo</dt>
+          <dd class="d">dal rifacimento all'installazione</dd>
+          <dd class="p">preventivo gratuito</dd>
+        </div>
+        <div>
+          <dt>Sopralluogo</dt>
+          <dd class="d">a Frascati e nei comuni vicini</dd>
+          <dd class="p">30 €</dd>
+        </div>
+      </dl>
+      <p>Per un prezzo preciso chiamami e dimmi qual è il problema: in molti casi riesco a dirtelo già al telefono.</p>
     </section>
 
-    <section id="chi-siamo" class="band">
-      <div class="split">
+    <section id="chi-siamo">
+      <h2>Chi siamo</h2>
+      <div class="about">
         <div>
-          <p class="kicker">Chi viene a casa tua</p>
-          <h2>Chi siamo</h2>
           <p>Lavoro da solo, quindi al telefono rispondo sempre io. Copro Frascati, Grottaferrata, Monte Porzio Catone, Rocca Priora e dintorni. Sostituisci questo testo con anni di esperienza e abilitazioni.</p>
+          <p><strong>Zone coperte:</strong> Frascati, Grottaferrata, Monte Porzio Catone, Rocca Priora e dintorni.</p>
         </div>
-        <div class="zones">
-          <h3>Zone coperte</h3>
-          <ul>
-            <li>Frascati</li>
-            <li>Grottaferrata</li>
-            <li>Monte Porzio Catone</li>
-            <li>Rocca Priora</li>
-            <li>Dintorni</li>
-          </ul>
-        </div>
+        <figure class="photo">
+          <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Bagno appena rifatto con sanitari nuovi" width="1200" height="800" loading="lazy">
+        </figure>
       </div>
     </section>
 
     <section id="orari">
-      <p class="kicker">Quando</p>
       <h2>Orari</h2>
-      <div class="hours-card">
-        <p id="stato" aria-live="polite" data-si="Siamo reperibili adesso."></p>
-        <ul class="hours" id="hours">
-          <li data-days="0,1,2,3,4,5,6" data-open="00:00-24:00"><span>Tutti i giorni</span><span>24 ore su 24</span></li>
-        </ul>
-        <p class="hours-note">Di notte e nei festivi, per le emergenze chiama: se non rispondo subito, ti richiamo entro un'ora.</p>
-      </div>
+      <p id="stato" aria-live="polite" data-si="Siamo reperibili adesso."></p>
+      <ul class="hours" id="hours">
+        <li data-days="0,1,2,3,4,5,6" data-open="00:00-24:00"><span>Tutti i giorni</span><span>24 ore su 24</span></li>
+      </ul>
+      <p>Di notte e nei festivi, per le emergenze chiama: se non rispondo subito, ti richiamo entro un'ora.</p>
     </section>
 
-    <section id="contatti" class="band">
-      <p class="kicker">Contatti</p>
-      <h2>Dove siamo</h2>
-      <div class="contact-grid">
-        <div>
-          <address>
-            <p>Via Roma 1, 00044 Frascati (RM)<br>
-            Telefono: <a href="tel:+390612345678">06 1234 5678</a><br>
-            Email: <a href="mailto:info@esempio.it">info@esempio.it</a></p>
-          </address>
-          <p class="actions">
-            <a class="btn btn-call" href="tel:+390612345678">Chiama ora</a>
-            <a class="btn alt dark" href="https://wa.me/393331234567">WhatsApp</a>
-          </p>
-          <p><a class="btn alt dark" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Roma+1+Frascati">Apri in Google Maps</a></p>
-        </div>
-        <div class="map">
-          <iframe title="Mappa: Via Roma 1, Frascati" src="https://www.google.com/maps?q=Via+Roma+1,+00044+Frascati+RM&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-        </div>
+    <section id="contatti">
+      <h2>Contatti</h2>
+      <address>
+        <p>Idraulico Rossi<br>
+        Via Roma 1, 00044 Frascati (RM)<br>
+        Telefono: <a href="tel:+390612345678">06 1234 5678</a><br>
+        Email: <a href="mailto:info@esempio.it">info@esempio.it</a></p>
+      </address>
+      <p class="actions">
+        <a class="btn btn-call" href="tel:+390612345678">Chiama ora</a>
+        <a class="btn btn-wa" href="https://wa.me/393331234567">WhatsApp</a>
+        <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Roma+1+Frascati">Apri in Google Maps</a>
+      </p>
+      <div class="map">
+        <iframe title="Mappa: Via Roma 1, Frascati" src="https://www.google.com/maps?q=Via+Roma+1,+00044+Frascati+RM&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       </div>
     </section>
   </main>
+
   <footer>
-    <p>Idraulico Rossi – P. IVA 00000000000</p>
-    <p>Sito realizzato da <a href="https://rednixer.github.io/portfolio/">RedNixer</a></p>
+    <div class="wrap">
+      <p>Idraulico Rossi – Via Roma 1, 00044 Frascati (RM) – Tel. <a href="tel:+390612345678">06 1234 5678</a> – P. IVA 00000000000</p>
+      <p>Sito realizzato da <a href="https://rednixer.github.io/portfolio/">RedNixer</a></p>
+    </div>
   </footer>
+
   <div class="callbar">
     <a class="callbar-call" href="tel:+390612345678">Chiama ora</a>
     <a class="callbar-wa" href="https://wa.me/393331234567">WhatsApp</a>
   </div>
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
