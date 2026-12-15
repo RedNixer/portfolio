@@ -50,17 +50,7 @@ a:hover { color: var(--accent); }
   text-decoration: none;
   white-space: nowrap;
 }
-.logo-mark {
-  display: inline-grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  background: var(--accent);
-  color: #fff;
-  font-size: 14px;
-  letter-spacing: .02em;
-}
+.logo img { display: block; height: 34px; width: auto; }
 
 nav { display: flex; align-items: center; gap: 22px; font-size: 15px; }
 nav a { text-decoration: none; color: var(--muted); white-space: nowrap; }
@@ -98,10 +88,6 @@ h1 {
   letter-spacing: -0.02em;
   margin: 0 0 20px;
 }
-.build-line { display: block; min-height: 1.12em; }
-.typed { color: var(--accent); }
-.cursor { color: var(--accent); animation: blink 1s steps(1) infinite; }
-@keyframes blink { 50% { opacity: 0; } }
 
 h2 { font-size: clamp(26px, 3.4vw, 32px); letter-spacing: -0.01em; margin: 0 0 24px; }
 h3.group { font-size: 20px; margin: 34px 0 16px; }
@@ -272,6 +258,11 @@ p { max-width: 68ch; }
   white-space: nowrap;
 }
 
+.more-certs { margin-top: 18px; }
+.more-certs summary { cursor: pointer; color: var(--muted); font-size: 15.5px; padding: 6px 0; }
+.more-certs summary:hover { color: var(--accent); }
+.more-certs .certs { margin-top: 8px; }
+
 /* Contatti e footer */
 .contact .links { list-style: none; padding: 0; margin: 24px 0 0; }
 .contact .links li { margin: 8px 0; color: var(--muted); }
@@ -304,8 +295,7 @@ footer p { margin: 0; }
 
 @media (max-width: 700px) {
   .menu-btn { display: block; }
-  .logo { font-size: 15.5px; gap: 8px; }
-  .logo-mark { width: 30px; height: 30px; font-size: 12.5px; border-radius: 8px; }
+  .logo img { height: 30px; }
   nav {
     display: none;
     position: absolute;
@@ -335,5 +325,4 @@ footer p { margin: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .cursor { animation: none; }
 }
