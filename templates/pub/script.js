@@ -2,15 +2,25 @@
   var btn = document.getElementById('menu-btn');
   var nav = document.getElementById('nav');
   if (btn && nav) {
+    function close() {
+      nav.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
     btn.addEventListener('click', function () {
       var open = nav.classList.toggle('open');
       btn.setAttribute('aria-expanded', open);
     });
     nav.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') {
-        nav.classList.remove('open');
-        btn.setAttribute('aria-expanded', 'false');
+      if (e.target.tagName === 'A') close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('open')) {
+        close();
+        btn.focus();
       }
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 720) close();
     });
   }
 

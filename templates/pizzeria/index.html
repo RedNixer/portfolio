@@ -7,72 +7,154 @@
   <meta name="description" content="Pizza al taglio e pizza tonda cotta nel forno a legna a Frascati. Ordina per telefono o su WhatsApp.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&amp;family=Nunito:wght@400;700&amp;display=swap">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&amp;family=Nunito:wght@400;700;800&amp;display=swap">
+  <link rel="stylesheet" href="style.css?v=2">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Pizzeria Da Gennaro","telephone":"+39 06 1234 5678","address":{"@type":"PostalAddress","streetAddress":"Via Roma 1","postalCode":"00044","addressLocality":"Frascati","addressCountry":"IT"}}</script>
 </head>
 <body>
   <a class="skip" href="#contenuto">Vai al contenuto</a>
   <header class="top">
-    <a class="brand" href="#top">Pizzeria Da Gennaro</a>
+    <a class="brand" href="#top">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21" fill="#e8a33d"/><circle cx="24" cy="24" r="16.5" fill="#c0391f"/><circle cx="18" cy="19" r="4.6" fill="#f6d67c"/><circle cx="30" cy="27" r="5.2" fill="#f6d67c"/><circle cx="25" cy="15" r="3" fill="#8f2413"/><circle cx="16" cy="30" r="3" fill="#8f2413"/><path d="M33 17c3-1 5 1 5 4-3 1-5-1-5-4Z" fill="#2e6b34"/></svg>
+      <span>Pizzeria <em>Da Gennaro</em></span>
+    </a>
     <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Principale">
       <a href="#servizi">Menu</a>
       <a href="#chi-siamo">Chi siamo</a>
       <a href="#orari">Orari</a>
       <a href="#contatti">Contatti</a>
+      <a class="nav-call" href="tel:+390612345678">06 1234 5678</a>
     </nav>
   </header>
   <main id="contenuto">
     <section class="hero" id="top">
-      <div class="hero-in">
-        <h1>Pizza al taglio e pizza tonda, cotte nel forno a legna</h1>
-        <p class="lead">Impasto a lunga lievitazione, ingredienti di stagione e consegna a casa a Frascati e dintorni.</p>
-        <p class="actions">
-          <a class="btn" href="tel:+390612345678">Ordina al 06 1234 5678</a>
-          <a class="btn alt" href="https://wa.me/393331234567">Scrivi su WhatsApp</a>
-        </p>
+      <div class="hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow"><span>Dal 1998</span> Forno a legna · Frascati</p>
+          <h1>Pizza al taglio e pizza tonda, cotte nel forno a legna</h1>
+          <p class="lead">Impasto a lunga lievitazione, ingredienti di stagione e consegna a casa a Frascati e dintorni.</p>
+          <p class="actions">
+            <a class="btn" href="tel:+390612345678">Ordina al 06 1234 5678</a>
+            <a class="btn alt" href="https://wa.me/393331234567">Scrivi su WhatsApp</a>
+          </p>
+          <ul class="hero-points">
+            <li>Impasto 48 ore</li>
+            <li>Consegna a casa</li>
+            <li>Al taglio e tonda</li>
+          </ul>
+        </div>
+        <div class="hero-pizza" aria-hidden="true">
+          <svg viewBox="0 0 420 420" role="img" focusable="false">
+            <defs>
+              <radialGradient id="crust" cx="42%" cy="38%" r="75%">
+                <stop offset="0%" stop-color="#f3c46b"/><stop offset="78%" stop-color="#e09a35"/><stop offset="100%" stop-color="#b96f1e"/>
+              </radialGradient>
+              <radialGradient id="sauce" cx="45%" cy="40%" r="72%">
+                <stop offset="0%" stop-color="#d84a28"/><stop offset="100%" stop-color="#a82c14"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="210" cy="382" rx="150" ry="20" fill="#3a1c10" opacity=".18"/>
+            <g class="steam" stroke="#b7280f" stroke-width="7" stroke-linecap="round" fill="none" opacity=".45">
+              <path d="M160 58c-12-16 12-24 0-42"/><path d="M215 52c-12-16 12-24 0-42"/><path d="M270 58c-12-16 12-24 0-42"/>
+            </g>
+            <circle cx="210" cy="225" r="168" fill="url(#crust)"/>
+            <circle cx="210" cy="225" r="168" fill="none" stroke="#9c5a16" stroke-width="4" stroke-dasharray="3 14" stroke-linecap="round" opacity=".55"/>
+            <circle cx="210" cy="225" r="140" fill="url(#sauce)"/>
+            <g fill="#f7d774">
+              <path d="M120 170c28-34 82-30 96 2 12 28-18 52-50 50-36-2-66-26-46-52Z"/>
+              <path d="M232 128c34-12 70 14 64 44-6 32-52 42-76 22-24-20-20-56 12-66Z"/>
+              <path d="M140 258c22-24 68-18 80 10 10 26-20 48-48 42-30-6-52-32-32-52Z"/>
+              <path d="M252 248c30-16 66 4 64 34-2 30-44 44-68 28-24-16-24-50 4-62Z"/>
+              <circle cx="212" cy="212" r="34"/>
+            </g>
+            <g fill="#8f2413" stroke="#6f180c" stroke-width="4">
+              <circle cx="158" cy="178" r="21"/><circle cx="268" cy="158" r="23"/><circle cx="218" cy="238" r="22"/>
+              <circle cx="150" cy="282" r="19"/><circle cx="282" cy="288" r="20"/><circle cx="330" cy="216" r="17"/>
+            </g>
+            <g fill="#c94f30">
+              <circle cx="150" cy="170" r="5"/><circle cx="166" cy="186" r="4"/><circle cx="260" cy="150" r="5"/><circle cx="278" cy="166" r="4"/>
+              <circle cx="210" cy="230" r="5"/><circle cx="228" cy="246" r="4"/><circle cx="276" cy="282" r="4"/><circle cx="292" cy="296" r="4"/>
+            </g>
+            <g fill="#2e6b34">
+              <path d="M196 150c16-10 32 0 34 16-16 8-32-2-34-16Z"/>
+              <path d="M116 228c16-8 30 4 30 18-16 6-30-4-30-18Z"/>
+              <path d="M238 318c16-10 32 0 34 16-16 8-32-2-34-16Z"/>
+              <path d="M312 250c14-12 30-6 36 8-14 10-30 4-36-8Z"/>
+            </g>
+            <g stroke="#2e6b34" stroke-width="3" fill="none" opacity=".7">
+              <path d="M200 158c8 0 18 2 26 6"/><path d="M120 234c8 2 16 6 22 10"/><path d="M242 326c8 0 18 2 26 6"/>
+            </g>
+          </svg>
+          <p class="pizza-badge">48 ore<br><span>di lievitazione</span></p>
+        </div>
       </div>
-      
     </section>
     <div class="vichy" aria-hidden="true"></div>
-    <section id="servizi">
-      <h2>Il menu</h2>
+    <section id="servizi" class="menu-section">
+      <div class="section-head">
+        <p class="kicker">Dal forno</p>
+        <h2>Il menu</h2>
+        <p>Le tonde classiche, la pizza al taglio al banco e i fritti da iniziare. Per ordinare basta una telefonata.</p>
+      </div>
       <dl class="list">
-        <div><dt>Margherita</dt><dd class="d">pomodoro, fior di latte, basilico</dd><dd class="p">6,00 €</dd></div>
-        <div><dt>Diavola</dt><dd class="d">salame piccante, pomodoro, mozzarella</dd><dd class="p">8,00 €</dd></div>
-        <div><dt>Quattro formaggi</dt><dd class="d">mozzarella, gorgonzola, fontina, parmigiano</dd><dd class="p">9,00 €</dd></div>
-        <div><dt>Bianca con mortadella</dt><dd class="d">mozzarella, mortadella, granella di pistacchio</dd><dd class="p">9,50 €</dd></div>
-        <div><dt>Pizza al taglio</dt><dd class="d">al banco, prezzo all'etto</dd><dd class="p">da 1,80 €</dd></div>
-        <div><dt>Fritti</dt><dd class="d">supplì, crocchette, fiori di zucca</dd><dd class="p">da 1,50 €</dd></div>
+        <div><dt>Margherita</dt><dd class="dots" aria-hidden="true"></dd><dd class="p">6,00 €</dd><dd class="d">pomodoro, fior di latte, basilico</dd></div>
+        <div><dt>Diavola</dt><dd class="dots" aria-hidden="true"></dd><dd class="p">8,00 €</dd><dd class="d">salame piccante, pomodoro, mozzarella</dd></div>
+        <div><dt>Quattro formaggi</dt><dd class="dots" aria-hidden="true"></dd><dd class="p">9,00 €</dd><dd class="d">mozzarella, gorgonzola, fontina, parmigiano</dd></div>
+        <div><dt>Bianca con mortadella</dt><dd class="dots" aria-hidden="true"></dd><dd class="p">9,50 €</dd><dd class="d">mozzarella, mortadella, granella di pistacchio</dd></div>
+        <div><dt>Pizza al taglio</dt><dd class="dots" aria-hidden="true"></dd><dd class="p">da 1,80 €</dd><dd class="d">al banco, prezzo all'etto</dd></div>
+        <div><dt>Fritti</dt><dd class="dots" aria-hidden="true"></dd><dd class="p">da 1,50 €</dd><dd class="d">supplì, crocchette, fiori di zucca</dd></div>
       </dl>
+      <p class="menu-note">Vuoi una pizza diversa? Chiamaci e la prepariamo come piace a te.</p>
     </section>
-    <section id="chi-siamo">
-      <h2>Chi siamo</h2>
-      <p>Siamo a Frascati dal 1998. L'impasto riposa 48 ore e il forno si accende ogni mattina alle sette. Sostituisci questo testo con la storia vera della tua pizzeria.</p>
+    <section id="chi-siamo" class="about">
+      <div class="about-grid">
+        <div>
+          <p class="kicker light">La nostra storia</p>
+          <h2>Chi siamo</h2>
+          <p>Siamo a Frascati dal 1998. L'impasto riposa 48 ore e il forno si accende ogni mattina alle sette. Sostituisci questo testo con la storia vera della tua pizzeria.</p>
+        </div>
+        <ul class="stats">
+          <li><strong>1998</strong><span>a Frascati da allora</span></li>
+          <li><strong>48 ore</strong><span>di riposo dell'impasto</span></li>
+          <li><strong>7:00</strong><span>il forno si accende</span></li>
+        </ul>
+      </div>
     </section>
-    <section id="orari">
-      <h2>Orari</h2>
-      <p id="stato" aria-live="polite" ></p>
-      <ul class="hours" id="hours">
-        <li data-days="2,3,4,5,6,0" data-open="11:30-15:00,18:30-23:00"><span>Martedì – Domenica</span><span>11:30–15 e 18:30–23</span></li>
-        <li data-days="1" data-open=""><span>Lunedì</span><span>chiuso</span></li>
-      </ul>
-    </section>
-    <section id="contatti">
-      <h2>Dove siamo</h2>
-      <address>
-        <p>Via Roma 1, 00044 Frascati (RM)<br>
-        Telefono: <a href="tel:+390612345678">06 1234 5678</a><br>
-        Email: <a href="mailto:info@esempio.it">info@esempio.it</a></p>
-      </address>
-      <p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Roma+1+Frascati">Apri in Google Maps</a></p>
+    <section id="orari" class="info">
+      <div class="info-grid">
+        <div class="card hours-card">
+          <p class="kicker">Quando trovi aperto</p>
+          <h2>Orari</h2>
+          <p id="stato" aria-live="polite"></p>
+          <ul class="hours" id="hours">
+            <li data-days="2,3,4,5,6,0" data-open="11:30-15:00,18:30-23:00"><span>Martedì – Domenica</span><span>11:30–15 e 18:30–23</span></li>
+            <li data-days="1" data-open=""><span>Lunedì</span><span>chiuso</span></li>
+          </ul>
+        </div>
+        <div class="card contact-card" id="contatti">
+          <p class="kicker">Passa a trovarci</p>
+          <h2>Dove siamo</h2>
+          <address>
+            <p>Via Roma 1, 00044 Frascati (RM)<br>
+            Telefono: <a href="tel:+390612345678">06 1234 5678</a><br>
+            Email: <a href="mailto:info@esempio.it">info@esempio.it</a></p>
+          </address>
+          <p class="actions">
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Roma+1+Frascati">Apri in Google Maps</a>
+            <a class="btn alt dark" href="https://wa.me/393331234567">WhatsApp</a>
+          </p>
+        </div>
+      </div>
     </section>
   </main>
+  <div class="vichy" aria-hidden="true"></div>
   <footer>
+    <p class="footer-brand">Pizzeria Da Gennaro</p>
+    <p>Via Roma 1, 00044 Frascati (RM) · <a href="tel:+390612345678">06 1234 5678</a></p>
     <p>Pizzeria Da Gennaro – P. IVA 00000000000</p>
     <p>Sito realizzato da <a href="https://rednixer.github.io/portfolio/">RedNixer</a></p>
   </footer>
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>

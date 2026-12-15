@@ -7,37 +7,56 @@
   <meta name="description" content="Salone di parrucchiera a Frascati: taglio, colore, colpi di sole e piega. Prenota per telefono o WhatsApp.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@800&amp;family=Karla:wght@400;700&amp;display=swap">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Archivo:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="style.css?v=2">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"HairSalon","name":"Salone Stile","telephone":"+39 06 1234 5678","address":{"@type":"PostalAddress","streetAddress":"Via Roma 1","postalCode":"00044","addressLocality":"Frascati","addressCountry":"IT"}}</script>
 </head>
 <body>
   <a class="skip" href="#contenuto">Vai al contenuto</a>
   <header class="top">
-    <a class="brand" href="#top">Salone Stile</a>
+    <a class="brand" href="#top">Salone<span>Stile</span></a>
     <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Principale">
       <a href="#servizi">Listino</a>
       <a href="#chi-siamo">Chi siamo</a>
       <a href="#orari">Orari</a>
       <a href="#contatti">Contatti</a>
+      <a class="nav-cta" href="tel:+390612345678">Prenota</a>
     </nav>
   </header>
   <main id="contenuto">
     <section class="hero" id="top">
       <div class="hero-in">
-        <h1>Taglio, colore e piega</h1>
+        <p class="kicker">Parrucchiera — Frascati</p>
+        <h1><span>Taglio,</span> <span class="outline">colore</span> <span>e <em>piega</em></span></h1>
         <p class="lead">Salone a Frascati. Prenota per telefono o su WhatsApp: rispondiamo in giornata.</p>
         <p class="actions">
           <a class="btn" href="tel:+390612345678">Prenota: 06 1234 5678</a>
           <a class="btn alt" href="https://wa.me/393331234567">Scrivi su WhatsApp</a>
         </p>
       </div>
-      <div class="swatch" aria-hidden="true"></div>
+      <div class="panel" aria-hidden="true">
+        <svg viewBox="0 0 400 520" role="presentation" focusable="false">
+          <circle cx="310" cy="90" r="150" fill="none" stroke="#fff" stroke-width="1.5" opacity=".35"/>
+          <circle cx="310" cy="90" r="105" fill="none" stroke="#e6007e" stroke-width="2"/>
+          <line x1="0" y1="430" x2="400" y2="430" stroke="#fff" stroke-width="1.5" opacity=".35"/>
+          <line x1="0" y1="455" x2="400" y2="455" stroke="#e6007e" stroke-width="6"/>
+          <g stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none">
+            <path d="M120 360 L285 150"/>
+            <path d="M285 360 L120 150"/>
+          </g>
+          <circle cx="105" cy="385" r="34" fill="none" stroke="#e6007e" stroke-width="9"/>
+          <circle cx="300" cy="385" r="34" fill="none" stroke="#e6007e" stroke-width="9"/>
+          <circle cx="202" cy="255" r="10" fill="#e6007e"/>
+        </svg>
+        <p class="panel-word">Stile</p>
+        <p class="panel-side">Salone Stile — Frascati</p>
+      </div>
     </section>
-    
-    <section id="servizi">
-      <h2>Listino</h2>
+    <p class="strip" aria-hidden="true">Taglio <span>—</span> Colore <span>—</span> Colpi di sole <span>—</span> Piega <span>—</span> Taglio bambino</p>
+
+    <section id="servizi" class="section">
+      <div class="sec-head"><p class="num">01</p><h2>Listino</h2></div>
       <dl class="list">
         <div><dt>Taglio donna</dt><dd class="d">con shampoo e piega</dd><dd class="p">da 35 €</dd></div>
         <div><dt>Taglio uomo</dt><dd class="d">shampoo e rifinitura</dd><dd class="p">18 €</dd></div>
@@ -47,33 +66,41 @@
         <div><dt>Taglio bambino</dt><dd class="d">fino a 10 anni</dd><dd class="p">12 €</dd></div>
       </dl>
     </section>
-    <section id="chi-siamo">
-      <h2>Chi siamo</h2>
-      <p>Un salone con quattro postazioni e un team che lavora insieme da anni. Sostituisci questo testo con i nomi e le specialità di chi lavora da te.</p>
+
+    <section id="chi-siamo" class="section dark">
+      <div class="sec-head"><p class="num">02</p><h2>Chi siamo</h2></div>
+      <p class="big">Un salone con quattro postazioni e un team che lavora insieme da anni.</p>
+      <p>Sostituisci questo testo con i nomi e le specialità di chi lavora da te.</p>
     </section>
-    <section id="orari">
-      <h2>Orari</h2>
-      <p id="stato" aria-live="polite" ></p>
-      <ul class="hours" id="hours">
-        <li data-days="2,3,4,5" data-open="09:00-19:00"><span>Martedì – Venerdì</span><span>9–19</span></li>
-        <li data-days="6" data-open="08:30-17:00"><span>Sabato</span><span>8:30–17</span></li>
-        <li data-days="0,1" data-open=""><span>Domenica e lunedì</span><span>chiuso</span></li>
-      </ul>
-    </section>
-    <section id="contatti">
-      <h2>Dove siamo</h2>
-      <address>
-        <p>Via Roma 1, 00044 Frascati (RM)<br>
-        Telefono: <a href="tel:+390612345678">06 1234 5678</a><br>
-        Email: <a href="mailto:info@esempio.it">info@esempio.it</a></p>
-      </address>
-      <p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Roma+1+Frascati">Apri in Google Maps</a></p>
-    </section>
+
+    <div class="duo">
+      <section id="orari" class="section">
+        <div class="sec-head"><p class="num">03</p><h2>Orari</h2></div>
+        <p id="stato" aria-live="polite"></p>
+        <ul class="hours" id="hours">
+          <li data-days="2,3,4,5" data-open="09:00-19:00"><span>Martedì – Venerdì</span><span>9–19</span></li>
+          <li data-days="6" data-open="08:30-17:00"><span>Sabato</span><span>8:30–17</span></li>
+          <li data-days="0,1" data-open=""><span>Domenica e lunedì</span><span>chiuso</span></li>
+        </ul>
+      </section>
+      <section id="contatti" class="section">
+        <div class="sec-head"><p class="num">04</p><h2>Dove siamo</h2></div>
+        <address>
+          <p>Via Roma 1, 00044 Frascati (RM)<br>
+          Telefono: <a href="tel:+390612345678">06 1234 5678</a><br>
+          Email: <a href="mailto:info@esempio.it">info@esempio.it</a></p>
+        </address>
+        <p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Roma+1+Frascati">Apri in Google Maps</a></p>
+      </section>
+    </div>
   </main>
   <footer>
-    <p>Salone Stile – P. IVA 00000000000</p>
-    <p>Sito realizzato da <a href="https://rednixer.github.io/portfolio/">RedNixer</a></p>
+    <p class="foot-brand">Salone Stile</p>
+    <div class="foot-row">
+      <p>Salone Stile – P. IVA 00000000000</p>
+      <p>Sito realizzato da <a href="https://rednixer.github.io/portfolio/">RedNixer</a></p>
+    </div>
   </footer>
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>

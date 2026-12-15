@@ -1,16 +1,27 @@
 (function () {
   var btn = document.getElementById('menu-btn');
   var nav = document.getElementById('nav');
+  function closeNav() {
+    if (!nav || !btn) return;
+    nav.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+  }
   if (btn && nav) {
     btn.addEventListener('click', function () {
       var open = nav.classList.toggle('open');
-      btn.setAttribute('aria-expanded', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
     nav.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') {
-        nav.classList.remove('open');
-        btn.setAttribute('aria-expanded', 'false');
+      if (e.target.closest('a')) closeNav();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('open')) {
+        closeNav();
+        btn.focus();
       }
+    });
+    document.addEventListener('click', function (e) {
+      if (nav.classList.contains('open') && !e.target.closest('.top')) closeNav();
     });
   }
 
@@ -36,5 +47,7 @@
     stato.textContent = open
       ? (stato.dataset.si || 'Adesso siamo aperti.')
       : (stato.dataset.no || 'Adesso siamo chiusi.');
+    stato.classList.toggle('open', open);
+    stato.classList.toggle('closed', !open);
   }
 })();
