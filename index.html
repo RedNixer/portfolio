@@ -3,134 +3,244 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nicolas — RedNixer</title>
-  <meta name="description" content="Portfolio di Nicolas (RedNixer), studente di informatica a Roma. Progetti in Java, Python e per il web.">
+  <title>Nicolas Materazzetti — siti web e applicazioni</title>
+  <meta name="description" content="Nicolas Materazzetti (RedNixer), Frascati. Sviluppo siti web e applicazioni dal 2019: PHP, Python, C++ e C#. Studio informatica e cerco un lavoro o uno stage.">
+  <link rel="icon" href="https://avatars.githubusercontent.com/u/162635417?v=4">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="top">
-    <a class="logo" href="#">rednixer<span>.</span></a>
-    <nav>
+    <a class="logo" href="#home">nicolas<span>.</span>materazzetti</a>
+    <button class="menu-btn" id="menu-btn" aria-label="Apri il menu" aria-expanded="false">☰</button>
+    <nav id="nav">
+      <a href="#cosa-faccio">Cosa faccio</a>
       <a href="#progetti">Progetti</a>
+      <a href="#esperienza">Esperienza</a>
       <a href="#chi-sono">Chi sono</a>
-      <a href="#contatti">Contatti</a>
+      <a href="#contatti" class="nav-cta">Contatti</a>
     </nav>
   </header>
 
   <main>
-    <section class="intro">
-      <p class="eyebrow">Roma · studente di informatica</p>
-      <h1>Ciao, sono Nicolas.</h1>
-      <p class="lead">
-        Frequento il quarto anno di un istituto professionale a indirizzo
-        informatica. Nel tempo libero costruisco cose per imparare davvero
-        come funzionano: un anticheat per Minecraft, qualche bot, piccole
-        app web. Qui raccolgo i progetti che vale la pena mostrare.
-      </p>
-      <p class="actions">
-        <a class="button" href="#progetti">Guarda i progetti</a>
-        <a class="button ghost" href="https://github.com/RedNixer">GitHub</a>
-      </p>
+    <section class="hero" id="home">
+      <div class="hero-text">
+        <p class="eyebrow">Frascati (RM) · 19 anni</p>
+        <h1>Ciao, sono Nicolas.<br>Costruisco <span class="typed" id="typed">siti web</span><span class="cursor">|</span></h1>
+        <p class="lead">
+          Sviluppo siti e applicazioni dal 2019, come freelance con
+          <a href="https://webhelpfacile.it">WebHelpFacile</a>. Nel frattempo
+          studio informatica a Formalba, quarto anno, e ho fatto due stage
+          in un CAF a Frascati. Cerco un lavoro o uno stage dove imparare
+          sul campo e rendermi utile da subito.
+        </p>
+        <p class="actions">
+          <a class="button" href="#progetti">Guarda i progetti</a>
+          <a class="button ghost" href="#contatti">Scrivimi</a>
+        </p>
+        <ul class="quick">
+          <li><strong>Dal 2019</strong> siti per clienti veri</li>
+          <li><strong>PHP</strong> è casa mia, poi Python, C++ e C#</li>
+          <li><strong>Kickboxing</strong> agonistico, Federkombat</li>
+        </ul>
+      </div>
+      <figure class="hero-photo">
+        <img src="https://avatars.githubusercontent.com/u/162635417?v=4" alt="Nicolas Materazzetti">
+        <figcaption>@rednixer su GitHub</figcaption>
+      </figure>
+    </section>
+
+    <section id="cosa-faccio" class="band">
+      <h2>Cosa faccio</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Siti web</h3>
+          <p>Siti per attività e professionisti, fatti in PHP e pensati per caricarsi in fretta e farsi trovare su Google. SEO e velocità non sono un extra, li guardo dall'inizio.</p>
+        </article>
+        <article class="card">
+          <h3>Applicazioni e dashboard</h3>
+          <p>Strumenti online per lavorare meglio: per esempio dashboard per gestire gli ordini, aree riservate e pannelli di controllo su misura.</p>
+        </article>
+        <article class="card">
+          <h3>App e automazioni</h3>
+          <p>App Windows in C++ e C#, bot e piccoli programmi in Python e Flask. Se una cosa si ripete sempre uguale, provo ad automatizzarla.</p>
+        </article>
+        <article class="card">
+          <h3>E-commerce</h3>
+          <p>Negozi online e pagine di vendita semplici da aggiornare, senza dover chiamare qualcuno per cambiare un prezzo.</p>
+        </article>
+      </div>
     </section>
 
     <section id="progetti">
       <h2>Progetti</h2>
+      <p class="section-intro">Prima i siti fatti per i clienti, poi le cose che costruisco per conto mio.</p>
 
-      <article class="project">
-        <div>
-          <h3><a href="https://github.com/RedNixer/NexiraAC">Nexira</a></h3>
-          <p>
-            Anticheat lato server per Minecraft 1.21.11, per Paper/Purpur e
-            Fabric con lo stesso core. Controlla movimento, combattimento e
-            interazioni col mondo e assegna un livello di violazione a ogni
-            sospetto, così lo staff decide cosa fare. È in beta e ci sto
-            ancora lavorando: i falsi positivi sono la parte più noiosa e
-            più importante.
-          </p>
+      <h3 class="group">Siti realizzati</h3>
+      <div class="cards">
+        <article class="card project">
+          <h4><a href="https://pierluigidogtrainer.it">pierluigidogtrainer.it</a></h4>
+          <p>Sito per un addestratore cinofilo: servizi, presentazione e contatti.</p>
+          <ul class="tags"><li>PHP</li><li>SEO</li></ul>
+        </article>
+        <article class="card project">
+          <h4><a href="https://cafrascati.it">cafrascati.it</a></h4>
+          <p>Sito del CAF di Frascati, dove ho anche fatto i miei due stage. Lo gestivo io durante lo stage.</p>
+          <ul class="tags"><li>PHP</li><li>Gestione contenuti</li></ul>
+        </article>
+        <article class="card project">
+          <h4><a href="https://asverderoccacc.it">asverderoccacc.it</a></h4>
+          <p>Sito per una società sportiva.</p>
+          <ul class="tags"><li>PHP</li><li>Sito vetrina</li></ul>
+        </article>
+        <article class="card project">
+          <h4><a href="https://webhelpfacile.it">webhelpfacile.it</a></h4>
+          <p>Il sito con cui lavoro da freelance dal 2019. È da lì che arrivano i clienti.</p>
+          <ul class="tags"><li>Freelance</li><li>Dal 2019</li></ul>
+        </article>
+      </div>
+
+      <h3 class="group">Progetti miei</h3>
+      <div class="cards">
+        <article class="card project">
+          <h4><a href="https://github.com/RedNixer/NexiraAC">Nexira</a> <span class="status">in corso</span></h4>
+          <p>Anticheat lato server per Minecraft 1.21.11, Paper/Purpur e Fabric con lo stesso core. Controlla movimento, combattimento e interazioni col mondo. È in beta: i falsi positivi sono la parte più noiosa e più importante.</p>
           <ul class="tags"><li>Java 21</li><li>Paper</li><li>Fabric</li></ul>
-        </div>
-        <span class="status">in corso</span>
-      </article>
-
-      <article class="project">
-        <div>
-          <h3><a href="https://github.com/RedNixer/emotion-detector">Emotion detector</a></h3>
-          <p>
-            App web fatta per un corso: dai un testo in inglese e ti dice
-            quanto c'è di rabbia, gioia, tristezza e così via, usando la
-            libreria NLP di IBM Watson. Front-end semplice, server in Flask.
-          </p>
+        </article>
+        <article class="card project">
+          <h4><a href="https://anticheat.it">anticheat.it</a></h4>
+          <p>Piattaforma di ricerca sulla sicurezza, con app Windows. È il progetto da cui è nato Nexira.</p>
+          <ul class="tags"><li>PHP</li><li>C++</li><li>C#</li></ul>
+        </article>
+        <article class="card project">
+          <h4><a href="https://github.com/RedNixer/emotion-detector">Emotion detector</a></h4>
+          <p>App web per un corso IBM: dai un testo e ti dice quanto c'è di rabbia, gioia, tristezza e così via, con la libreria NLP di Watson.</p>
           <ul class="tags"><li>Python</li><li>Flask</li><li>IBM Watson</li></ul>
-        </div>
-      </article>
-
-      <article class="project">
-        <div>
-          <h3><a href="https://github.com/RedNixer/TelegramBotPC">TelegramBotPC</a></h3>
-          <p>
-            Bot Telegram per controllare il proprio PC da remoto: screenshot,
-            stato del sistema, file, spegnimento. Nato per curiosità, poi
-            è diventato un modo per capire come gestire permessi e comandi
-            senza fare danni.
-          </p>
+        </article>
+        <article class="card project">
+          <h4><a href="https://github.com/RedNixer/TelegramBotPC">TelegramBotPC</a></h4>
+          <p>Bot Telegram per controllare il proprio PC da remoto: screenshot, stato del sistema, file, spegnimento.</p>
           <ul class="tags"><li>Python</li><li>Telegram</li></ul>
-        </div>
-      </article>
-
-      <article class="project">
-        <div>
-          <h3><a href="https://github.com/RedNixer/portfolio">Questo sito</a></h3>
-          <p>
-            Prima era in PHP, con pagine e prezzi copiati da un template.
-            L'ho rifatto in HTML, CSS e un po' di JavaScript, così sta su
-            GitHub Pages e dice cose vere su di me.
-          </p>
-          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-        </div>
-      </article>
+        </article>
+      </div>
     </section>
 
-    <section id="chi-sono">
-      <h2>Chi sono</h2>
-      <p>
-        A scuola studio informatica, fuori provo a usarla su progetti miei.
-        Mi interessa capire come sono fatte le cose dentro — server di
-        gioco, bot, automazioni — più che collezionare tecnologie in una
-        lista. In questo periodo sto guardando anche come nascono le
-        startup in Italia, ma per ora è solo curiosità.
-      </p>
-      <p>
-        Fuori dal codice faccio kickboxing, point fight, a livello
-        agonistico. E la domenica, se c'è la Formula 1, tifo Ferrari.
-        Sì, lo so.
-      </p>
+    <section id="esperienza" class="band">
+      <h2>Esperienza</h2>
+      <ol class="timeline">
+        <li>
+          <span class="when">2019 — oggi</span>
+          <div>
+            <h3>Sviluppatore web freelance — WebHelpFacile</h3>
+            <p>Siti e applicazioni full stack in PHP, con attenzione a SEO e velocità. Dashboard per la gestione degli ordini e la piattaforma anticheat.it.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">2025 — 2026</span>
+          <div>
+            <h3>Stage in un CAF — Frascati</h3>
+            <p>Due periodi, febbraio–giugno 2025 e settembre 2025–gennaio 2026: appuntamenti, pratiche d'ufficio e gestione del sito cafrascati.it.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">A periodi</span>
+          <div>
+            <h3>Muratore in cantiere</h3>
+            <p>Circa un anno in totale: malta e calcestruzzo, aiuto nella posa di muri e intonaci, materiali da spostare e sistemare. Lavoro di squadra, con le norme di sicurezza da rispettare sul serio.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">In corso</span>
+          <div>
+            <h3>Formalba, indirizzo informatico — 4° anno</h3>
+            <p>Istituto professionale. La scuola di giorno, i progetti veri il resto del tempo.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
 
-      <h3>Cosa uso di solito</h3>
-      <ul class="tags big">
-        <li>Java</li>
-        <li>Python</li>
-        <li>HTML e CSS</li>
-        <li>JavaScript</li>
-        <li>PHP</li>
-        <li>Git e GitHub</li>
+    <section id="competenze">
+      <h2>Competenze</h2>
+      <div class="skills">
+        <div>
+          <h3>Web</h3>
+          <ul class="tags big">
+            <li>PHP</li><li>HTML</li><li>CSS</li><li>JavaScript</li>
+            <li>SEO</li><li>E-commerce</li><li>Dashboard</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Altro codice</h3>
+          <ul class="tags big">
+            <li>Python e Flask</li><li>C++</li><li>C#</li>
+            <li>Java</li><li>Lua</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Strumenti</h3>
+          <ul class="tags big">
+            <li>Git e GitHub</li><li>VS Code</li><li>Visual Studio</li>
+            <li>Linux</li><li>Pacchetto Office</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Lingue</h3>
+          <ul class="plain">
+            <li>Italiano — madrelingua</li>
+            <li>Spagnolo — buono, ho vissuto un anno in Spagna</li>
+            <li>Inglese — base, livello scolastico</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="group">Certificazioni</h3>
+      <p class="section-intro">Corsi online completati su Coursera a febbraio 2026. Ogni nome porta alla verifica.</p>
+      <ul class="certs">
+        <li><a href="https://coursera.org/verify/HKJ8CTL790P3">Python for Data Science, AI &amp; Development</a> <span>IBM</span></li>
+        <li><a href="https://coursera.org/verify/Y9S18FV5CZE3">Developing AI Applications with Python and Flask</a> <span>IBM</span></li>
+        <li><a href="https://coursera.org/verify/PTYP0T8HLD7T">AI for Data Analysis</a> <span>Google</span></li>
+        <li><a href="https://coursera.org/verify/QB9EN46JWTA2">AI for App Building</a> <span>Google</span></li>
+        <li><a href="https://coursera.org/verify/Y1GWBU10RKNT">AI for Research and Insights</a> <span>Google</span></li>
+        <li><a href="https://coursera.org/verify/DXIK4HJ1QZ8V">AI for Writing and Communicating</a> <span>Google</span></li>
+        <li><a href="https://coursera.org/verify/GKXG5556LCXM">AI for Content Creation</a> <span>Google</span></li>
+        <li><a href="https://coursera.org/verify/I8OQU0PHDE4E">AI for Brainstorming and Planning</a> <span>Google</span></li>
       </ul>
     </section>
 
-    <section id="contatti">
+    <section id="chi-sono" class="band">
+      <h2>Chi sono, fuori dal codice</h2>
+      <p>
+        Faccio kickboxing agonistico con Federkombat, point fight. A Jesolo,
+        nel 2025, ho fatto due tornei nello stesso giorno e sono arrivato
+        terzo e quarto. Nel 2026, all'Europeo in Grecia, primo. Per un breve
+        periodo ho anche allenato i bambini in palestra.
+      </p>
+      <p>
+        Il cantiere e la palestra mi hanno insegnato la stessa cosa dei
+        progetti per i clienti: le scadenze sono vere, e il lavoro si vede.
+        La domenica, se c'è la Formula 1, tifo Ferrari. Sì, lo so.
+      </p>
+    </section>
+
+    <section id="contatti" class="contact">
       <h2>Contatti</h2>
       <p>
-        Il modo più semplice per scrivermi è GitHub, soprattutto se è per
-        uno dei progetti qui sopra. Altrimenti mi trovi su Instagram.
+        Cerco un lavoro o uno stage in cui imparare sul campo. Se hai un
+        sito da fare o una proposta, scrivimi: rispondo io, non un form.
+      </p>
+      <p class="actions">
+        <a class="button" href="mailto:nicolas.materazzetti@gmail.com">nicolas.materazzetti@gmail.com</a>
+        <a class="button ghost" href="https://webhelpfacile.it">webhelpfacile.it</a>
       </p>
       <ul class="links">
-        <li><a href="https://github.com/RedNixer">github.com/RedNixer</a></li>
+        <li><a href="https://github.com/RedNixer">GitHub — @rednixer</a></li>
         <li><a href="https://www.instagram.com/_nicky.07__/">Instagram — @_nicky.07__</a></li>
+        <li>Frascati (RM)</li>
       </ul>
     </section>
   </main>
 
   <footer>
-    <p>Nicolas · RedNixer — Roma</p>
+    <p>Nicolas Materazzetti · RedNixer — Frascati</p>
     <p><a href="https://github.com/RedNixer/portfolio">Codice di questo sito</a></p>
   </footer>
 
