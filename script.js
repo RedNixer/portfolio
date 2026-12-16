@@ -88,13 +88,6 @@
       el.style.transform =
         'translateY(' + ty.toFixed(1) + 'px) rotateX(' + rx.toFixed(2) +
         'deg) rotateY(' + ry.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
-      // parallasse interna sullo screenshot
-      var img = el.querySelector('.shot img');
-      if (img) {
-        var center = (r.top + r.height / 2 - vh / 2) / vh; // -0.5..0.5 circa
-        img.style.transform =
-          'scale(1.09) translateY(' + clamp(center * -22, -16, 16).toFixed(1) + 'px)';
-      }
     });
 
     // Parallasse hero (testo di sfondo e foto).
