@@ -5,55 +5,69 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nicolas Materazzetti — siti web e applicazioni</title>
   <meta name="description" content="Nicolas Materazzetti (RedNixer), Frascati. Sviluppo siti web e applicazioni dal 2019: PHP, Python, C++ e C#. Studio informatica e cerco un lavoro o uno stage.">
-  <meta name="theme-color" content="#faf8f4">
+  <meta name="theme-color" content="#0e0e10">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
   <meta property="og:title" content="Nicolas Materazzetti — siti web e applicazioni">
   <meta property="og:description" content="Sviluppo siti web e applicazioni dal 2019: PHP, Python, C++ e C#. Cerco un lavoro o uno stage.">
   <meta property="og:url" content="https://rednixer.github.io/portfolio/">
   <link rel="icon" href="rednixer-icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&display=swap">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <header class="top">
-    <a class="logo" href="#home"><img src="rednixer-logo-chiaro.svg" alt="RedNixer" width="143" height="34"></a>
-    <button class="menu-btn" id="menu-btn" aria-label="Apri il menu" aria-expanded="false">☰</button>
-    <nav id="nav">
-      <a href="#cosa-faccio">Cosa faccio</a>
-      <a href="#progetti">Progetti</a>
+    <a class="logo" href="#home"><img src="rednixer-logo-scuro.svg" alt="RedNixer" width="143" height="34"></a>
+    <button class="menu-btn" id="menu-btn" aria-label="Apri il menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Principale">
+      <a href="#lavori">Lavori</a>
       <a href="#template">Template</a>
       <a href="#esperienza">Esperienza</a>
       <a href="#chi-sono">Chi sono</a>
-      <a href="#contatti" class="nav-cta">Contatti</a>
+      <a href="#contatti">Contatti</a>
     </nav>
   </header>
 
   <main>
     <section class="hero" id="home">
-      <div class="hero-text">
-        <p class="eyebrow">Frascati (RM) · 19 anni</p>
-        <h1>Ciao, sono Nicolas. Costruisco siti web e applicazioni.</h1>
-        <p class="lead">
-          Sviluppo siti e applicazioni dal 2019, come freelance con
-          WebHelpFacile. Nel frattempo
-          studio informatica a Formalba, quarto anno, e ho fatto due stage
-          in un CAF a Frascati. Cerco un lavoro o uno stage dove imparare
-          sul campo e rendermi utile da subito.
+      <div class="hero-main">
+        <h1>Nicolas<br>Materazzetti<span class="dot">.</span></h1>
+        <p class="hero-line">Costruisco siti web e applicazioni. Dal 2019, per clienti veri.</p>
+        <p class="hero-text">
+          Lavoro come freelance con il nome WebHelpFacile, studio informatica
+          a Formalba (quarto anno) e ho fatto due stage in un CAF a Frascati.
+          Cerco un lavoro o uno stage dove imparare sul campo e rendermi utile
+          da subito.
         </p>
         <p class="actions">
-          <a class="button" href="#progetti">Guarda i progetti</a>
-          <a class="button ghost" href="#contatti">Scrivimi</a>
+          <a class="btn" href="#lavori">Guarda i lavori</a>
+          <a class="btn ghost" href="#contatti">Scrivimi</a>
         </p>
       </div>
       <figure class="hero-photo">
         <img src="https://avatars.githubusercontent.com/u/162635417?v=4" alt="Nicolas Materazzetti">
         <figcaption>@rednixer su GitHub</figcaption>
       </figure>
+      <ul class="hero-data">
+        <li><span>Base</span>Frascati (RM)</li>
+        <li><span>Età</span>19 anni</li>
+        <li><span>Dal</span>2019</li>
+        <li><span>Cerco</span>Lavoro o stage</li>
+      </ul>
     </section>
 
-    <section id="cosa-faccio" class="band">
-      <h2>Cosa faccio</h2>
-      <p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Siti web</span><span>Applicazioni</span><span>PHP</span><span>Python</span><span>Dashboard</span><span>Automazioni</span><span>C++</span><span>C#</span><span>E-commerce</span><span>SEO</span>
+        <span>Siti web</span><span>Applicazioni</span><span>PHP</span><span>Python</span><span>Dashboard</span><span>Automazioni</span><span>C++</span><span>C#</span><span>E-commerce</span><span>SEO</span>
+      </div>
+    </div>
+
+    <section id="cosa-faccio" class="block reveal">
+      <h2 class="sec-title"><span class="sec-num">01</span> Cosa faccio</h2>
+      <p class="big-text">
         Faccio siti per attività e professionisti, veloci da caricare e
         ottimizzati per Google, e dashboard per gestire gli ordini. Poi app
         Windows in C++ e C#, bot e automazioni in Python, e qualche negozio
@@ -61,113 +75,149 @@
       </p>
     </section>
 
-    <section id="progetti">
-      <h2>Progetti</h2>
-      <p class="section-intro">Prima i siti fatti per i clienti, poi le cose che costruisco per conto mio.</p>
+    <section id="lavori" class="block">
+      <h2 class="sec-title"><span class="sec-num">02</span> Lavori</h2>
+      <p class="sec-intro">Prima i siti fatti per i clienti, poi le cose che costruisco per conto mio. Passa il mouse sulle righe.</p>
 
-      <h3 class="group">Siti realizzati</h3>
-      <div class="cards">
-        <article class="card project">
-          <h4><a href="https://pierluigidogtrainer.it">pierluigidogtrainer.it</a></h4>
-          <p>Sito per un addestratore cinofilo: servizi, presentazione e contatti.</p>
-          <ul class="tags"><li>PHP</li><li>SEO</li></ul>
+      <div class="work-list">
+        <article class="work-row reveal" data-img="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=800&q=70&auto=format&fit=crop">
+          <span class="work-num">01</span>
+          <div class="work-body">
+            <h3><a href="https://pierluigidogtrainer.it">pierluigidogtrainer.it</a></h3>
+            <p>Sito per un addestratore cinofilo: servizi, presentazione e contatti.</p>
+            <p class="work-tech">PHP — SEO — sito cliente</p>
+          </div>
+          <span class="work-arrow" aria-hidden="true">↗</span>
         </article>
-        <article class="card project">
-          <h4><a href="https://cafrascati.it">cafrascati.it</a></h4>
-          <p>Sito del CAF di Frascati, dove ho anche fatto i miei due stage. Lo gestivo io durante lo stage.</p>
-          <ul class="tags"><li>PHP</li><li>Gestione contenuti</li></ul>
+
+        <article class="work-row reveal" data-img="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=70&auto=format&fit=crop">
+          <span class="work-num">02</span>
+          <div class="work-body">
+            <h3><a href="https://cafrascati.it">cafrascati.it</a></h3>
+            <p>Sito del CAF di Frascati, dove ho anche fatto i miei due stage. Lo gestivo io durante lo stage.</p>
+            <p class="work-tech">PHP — gestione contenuti — sito cliente</p>
+          </div>
+          <span class="work-arrow" aria-hidden="true">↗</span>
         </article>
-        <article class="card project">
-          <h4><a href="https://asverderoccacc.it">asverderoccacc.it</a></h4>
-          <p>Sito per una società sportiva.</p>
-          <ul class="tags"><li>PHP</li><li>Sito vetrina</li></ul>
+
+        <article class="work-row reveal" data-img="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=800&q=70&auto=format&fit=crop">
+          <span class="work-num">03</span>
+          <div class="work-body">
+            <h3><a href="https://asverderoccacc.it">asverderoccacc.it</a></h3>
+            <p>Sito per una società sportiva.</p>
+            <p class="work-tech">PHP — sito vetrina — sito cliente</p>
+          </div>
+          <span class="work-arrow" aria-hidden="true">↗</span>
+        </article>
+
+        <article class="work-row reveal" data-img="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&q=70&auto=format&fit=crop">
+          <span class="work-num">04</span>
+          <div class="work-body">
+            <h3><a href="https://github.com/RedNixer/NexiraAC">Nexira</a> <span class="work-state">in corso</span></h3>
+            <p>Anticheat lato server per Minecraft 1.21.11, Paper/Purpur e Fabric con lo stesso core. Controlla movimento, combattimento e interazioni col mondo. È in beta: i falsi positivi sono la parte più noiosa e più importante.</p>
+            <p class="work-tech">Java 21 — Paper — Fabric</p>
+          </div>
+          <span class="work-arrow" aria-hidden="true">↗</span>
+        </article>
+
+        <article class="work-row reveal" data-img="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=800&q=70&auto=format&fit=crop">
+          <span class="work-num">05</span>
+          <div class="work-body">
+            <h3>Anticheat</h3>
+            <p>Piattaforma di ricerca sulla sicurezza, con app Windows. È il progetto da cui è nato Nexira.</p>
+            <p class="work-tech">PHP — C++ — C#</p>
+          </div>
+          <span class="work-arrow" aria-hidden="true">—</span>
+        </article>
+
+        <article class="work-row reveal" data-img="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=70&auto=format&fit=crop">
+          <span class="work-num">06</span>
+          <div class="work-body">
+            <h3><a href="https://github.com/RedNixer/emotion-detector">Emotion detector</a></h3>
+            <p>App web per un corso IBM: dai un testo e ti dice quanto c'è di rabbia, gioia, tristezza e così via, con la libreria NLP di Watson.</p>
+            <p class="work-tech">Python — Flask — IBM Watson</p>
+          </div>
+          <span class="work-arrow" aria-hidden="true">↗</span>
+        </article>
+
+        <article class="work-row reveal" data-img="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&q=70&auto=format&fit=crop">
+          <span class="work-num">07</span>
+          <div class="work-body">
+            <h3><a href="https://github.com/RedNixer/TelegramBotPC">TelegramBotPC</a></h3>
+            <p>Bot Telegram per controllare il proprio PC da remoto: screenshot, stato del sistema, file, spegnimento.</p>
+            <p class="work-tech">Python — Telegram</p>
+          </div>
+          <span class="work-arrow" aria-hidden="true">↗</span>
         </article>
       </div>
-
-      <h3 class="group">Progetti miei</h3>
-      <div class="cards">
-        <article class="card project">
-          <h4><a href="https://github.com/RedNixer/NexiraAC">Nexira</a> <span class="status">in corso</span></h4>
-          <p>Anticheat lato server per Minecraft 1.21.11, Paper/Purpur e Fabric con lo stesso core. Controlla movimento, combattimento e interazioni col mondo. È in beta: i falsi positivi sono la parte più noiosa e più importante.</p>
-          <ul class="tags"><li>Java 21</li><li>Paper</li><li>Fabric</li></ul>
-        </article>
-        <article class="card project">
-          <h4><a href="https://anticheat.it">anticheat.it</a></h4>
-          <p>Piattaforma di ricerca sulla sicurezza, con app Windows. È il progetto da cui è nato Nexira.</p>
-          <ul class="tags"><li>PHP</li><li>C++</li><li>C#</li></ul>
-        </article>
-        <article class="card project">
-          <h4><a href="https://github.com/RedNixer/emotion-detector">Emotion detector</a></h4>
-          <p>App web per un corso IBM: dai un testo e ti dice quanto c'è di rabbia, gioia, tristezza e così via, con la libreria NLP di Watson.</p>
-          <ul class="tags"><li>Python</li><li>Flask</li><li>IBM Watson</li></ul>
-        </article>
-        <article class="card project">
-          <h4><a href="https://github.com/RedNixer/TelegramBotPC">TelegramBotPC</a></h4>
-          <p>Bot Telegram per controllare il proprio PC da remoto: screenshot, stato del sistema, file, spegnimento.</p>
-          <ul class="tags"><li>Python</li><li>Telegram</li></ul>
-        </article>
-      </div>
+      <div class="work-preview" id="work-preview" aria-hidden="true"><img alt=""></div>
     </section>
 
-    <section id="template" class="band">
-      <h2>Template per attività locali</h2>
-      <p class="section-intro">Vuoi un sito ma spendere meno? Parti da uno di questi modelli già pronti: lo personalizzo con il nome della tua attività, i tuoi colori, testi, foto, orari e contatti. Costa meno di un sito fatto su misura ed è online in pochi giorni. Aprilo e guardalo come lo vedrebbero i tuoi clienti.</p>
-      <div class="cards">
-        <article class="card project">
-          <h4><a href="templates/pizzeria/" target="_blank" rel="noopener">Pizzeria ↗</a></h4>
-          <p>Menù, orari, prenotazione e contatti per una pizzeria o un ristorante.</p>
-          <ul class="tags"><li>Demo: Pizzeria Da Gennaro</li></ul>
-        </article>
-        <article class="card project">
-          <h4><a href="templates/pub/" target="_blank" rel="noopener">Pub e birreria ↗</a></h4>
-          <p>Birre alla spina, serate, eventi e prenotazione tavoli.</p>
-          <ul class="tags"><li>Demo: The Old Barrel</li></ul>
-        </article>
-        <article class="card project">
-          <h4><a href="templates/estetista/" target="_blank" rel="noopener">Centro estetico ↗</a></h4>
-          <p>Trattamenti, listino prezzi e prenotazione appuntamenti.</p>
-          <ul class="tags"><li>Demo: Centro Estetico Aurora</li></ul>
-        </article>
-        <article class="card project">
-          <h4><a href="templates/parrucchiera/" target="_blank" rel="noopener">Parrucchiera ↗</a></h4>
-          <p>Servizi, prezzi e appuntamenti per un salone.</p>
-          <ul class="tags"><li>Demo: Salone Stile</li></ul>
-        </article>
-        <article class="card project">
-          <h4><a href="templates/idraulico/" target="_blank" rel="noopener">Idraulico e artigiani ↗</a></h4>
-          <p>Servizi, zone coperte e chiamata rapida per le emergenze.</p>
-          <ul class="tags"><li>Demo: Idraulico Rossi</li></ul>
-        </article>
+    <section id="template" class="block">
+      <h2 class="sec-title"><span class="sec-num">03</span> Template per attività locali</h2>
+      <p class="sec-intro">
+        Vuoi un sito ma spendere meno? Parti da uno di questi modelli già
+        pronti: lo personalizzo con il nome della tua attività, i tuoi colori,
+        testi, foto, orari e contatti. Costa meno di un sito fatto su misura
+        ed è online in pochi giorni. Aprilo e guardalo come lo vedrebbero i
+        tuoi clienti.
+      </p>
+      <div class="tpl-strip">
+        <a class="tpl" href="templates/pizzeria/" target="_blank" rel="noopener">
+          <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=900&q=70&auto=format&fit=crop" alt="Pizza cotta nel forno a legna" loading="lazy">
+          <span class="tpl-name">Pizzeria ↗</span>
+          <span class="tpl-desc">Menù, orari e prenotazioni</span>
+        </a>
+        <a class="tpl" href="templates/pub/" target="_blank" rel="noopener">
+          <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=900&q=70&auto=format&fit=crop" alt="Bancone di un pub" loading="lazy">
+          <span class="tpl-name">Pub e birreria ↗</span>
+          <span class="tpl-desc">Spine, serate e tavoli</span>
+        </a>
+        <a class="tpl" href="templates/estetista/" target="_blank" rel="noopener">
+          <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=900&q=70&auto=format&fit=crop" alt="Trattamento in un centro estetico" loading="lazy">
+          <span class="tpl-name">Centro estetico ↗</span>
+          <span class="tpl-desc">Trattamenti e listino</span>
+        </a>
+        <a class="tpl" href="templates/parrucchiera/" target="_blank" rel="noopener">
+          <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=900&q=70&auto=format&fit=crop" alt="Interno di un salone di parrucchiera" loading="lazy">
+          <span class="tpl-name">Parrucchiera ↗</span>
+          <span class="tpl-desc">Servizi, prezzi, appuntamenti</span>
+        </a>
+        <a class="tpl" href="templates/idraulico/" target="_blank" rel="noopener">
+          <img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=900&q=70&auto=format&fit=crop" alt="Rubinetto e lavandino" loading="lazy">
+          <span class="tpl-name">Idraulico e artigiani ↗</span>
+          <span class="tpl-desc">Interventi e chiamata rapida</span>
+        </a>
       </div>
-      <p>Ti piace uno di questi, o vuoi qualcosa di diverso per la tua attività? <a href="#contatti">Scrivimi</a> e ti dico quanto costa metterlo online con i tuoi dati.</p>
+      <p class="tpl-note">Ti piace uno di questi, o vuoi qualcosa di diverso per la tua attività? <a href="#contatti">Scrivimi</a> e ti dico quanto costa metterlo online con i tuoi dati.</p>
     </section>
 
-    <section id="esperienza">
-      <h2>Esperienza</h2>
-      <ol class="timeline">
-        <li>
-          <span class="when">2019 — oggi</span>
+    <section id="esperienza" class="block">
+      <h2 class="sec-title"><span class="sec-num">04</span> Esperienza</h2>
+      <ol class="exp">
+        <li class="reveal">
+          <span class="exp-years">2019—<br>oggi</span>
           <div>
             <h3>Sviluppatore web freelance — WebHelpFacile</h3>
-            <p>Siti e applicazioni in PHP per clienti, dashboard per gli ordini e la piattaforma anticheat.it. I lavori sono qui sopra, nei progetti.</p>
+            <p>Siti e applicazioni in PHP per clienti, dashboard per gli ordini e la piattaforma anticheat. I lavori sono qui sopra.</p>
           </div>
         </li>
-        <li>
-          <span class="when">2025 — 2026</span>
+        <li class="reveal">
+          <span class="exp-years">2025—<br>2026</span>
           <div>
             <h3>Stage in un CAF — Frascati</h3>
             <p>Due periodi, febbraio–giugno 2025 e settembre 2025–gennaio 2026: appuntamenti, pratiche d'ufficio e il sito del CAF.</p>
           </div>
         </li>
-        <li>
-          <span class="when">A periodi</span>
+        <li class="reveal">
+          <span class="exp-years">A<br>periodi</span>
           <div>
             <h3>Muratore in cantiere</h3>
             <p>Circa un anno in totale: malta e calcestruzzo, aiuto nella posa di muri e intonaci, materiali da spostare e sistemare. Lavoro di squadra, con le norme di sicurezza da rispettare sul serio.</p>
           </div>
         </li>
-        <li>
-          <span class="when">In corso</span>
+        <li class="reveal">
+          <span class="exp-years">In<br>corso</span>
           <div>
             <h3>Formalba, indirizzo informatico — 4° anno</h3>
             <p>Istituto professionale. La scuola di giorno, i progetti veri il resto del tempo.</p>
@@ -176,87 +226,54 @@
       </ol>
     </section>
 
-    <section id="competenze">
-      <h2>Competenze</h2>
-      <div class="skills">
-        <div>
-          <h3>Web</h3>
-          <ul class="tags big">
-            <li>PHP</li><li>HTML</li><li>CSS</li><li>JavaScript</li>
-            <li>SEO</li><li>E-commerce</li><li>Dashboard</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Altro codice</h3>
-          <ul class="tags big">
-            <li>Python e Flask</li><li>C++</li><li>C#</li>
-            <li>Java</li><li>Lua</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Strumenti</h3>
-          <ul class="tags big">
-            <li>Git e GitHub</li><li>VS Code</li><li>Visual Studio</li>
-            <li>Linux</li><li>Pacchetto Office</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Lingue</h3>
-          <ul class="plain">
-            <li>Italiano — madrelingua</li>
-            <li>Spagnolo — buono, ho vissuto un anno in Spagna</li>
-            <li>Inglese — base, livello scolastico</li>
-          </ul>
-        </div>
-      </div>
+    <section id="competenze" class="block">
+      <h2 class="sec-title"><span class="sec-num">05</span> Competenze</h2>
+      <table class="skills">
+        <tr><th scope="row">Web</th><td>PHP, HTML, CSS, JavaScript, SEO, e-commerce, dashboard</td></tr>
+        <tr><th scope="row">Altro codice</th><td>Python e Flask, C++, C#, Java, Lua</td></tr>
+        <tr><th scope="row">Strumenti</th><td>Git e GitHub, VS Code, Visual Studio, Linux, pacchetto Office</td></tr>
+        <tr><th scope="row">Lingue</th><td>Italiano madrelingua — spagnolo buono, ho vissuto un anno in Spagna — inglese base, livello scolastico</td></tr>
+      </table>
 
-      <h3 class="group">Certificazioni</h3>
-      <p class="section-intro">Corsi online su Coursera, febbraio 2026. Ogni nome porta alla verifica.</p>
+      <h3 class="sub-title">Certificazioni</h3>
+      <p class="sec-intro">Corsi online su Coursera, febbraio 2026. Ogni nome porta alla verifica.</p>
       <ul class="certs">
         <li><a href="https://coursera.org/verify/HKJ8CTL790P3">Python for Data Science, AI &amp; Development</a> <span>IBM</span></li>
         <li><a href="https://coursera.org/verify/Y9S18FV5CZE3">Developing AI Applications with Python and Flask</a> <span>IBM</span></li>
+        <li><a href="https://coursera.org/verify/PTYP0T8HLD7T">AI for Data Analysis</a> <span>Google</span></li>
+        <li><a href="https://coursera.org/verify/QB9EN46JWTA2">AI for App Building</a> <span>Google</span></li>
+        <li><a href="https://coursera.org/verify/Y1GWBU10RKNT">AI for Research and Insights</a> <span>Google</span></li>
+        <li><a href="https://coursera.org/verify/DXIK4HJ1QZ8V">AI for Writing and Communicating</a> <span>Google</span></li>
+        <li><a href="https://coursera.org/verify/GKXG5556LCXM">AI for Content Creation</a> <span>Google</span></li>
+        <li><a href="https://coursera.org/verify/I8OQU0PHDE4E">AI for Brainstorming and Planning</a> <span>Google</span></li>
       </ul>
-      <details class="more-certs">
-        <summary>Altri 6 corsi Google su AI, febbraio 2026</summary>
-        <ul class="certs">
-          <li><a href="https://coursera.org/verify/PTYP0T8HLD7T">AI for Data Analysis</a> <span>Google</span></li>
-          <li><a href="https://coursera.org/verify/QB9EN46JWTA2">AI for App Building</a> <span>Google</span></li>
-          <li><a href="https://coursera.org/verify/Y1GWBU10RKNT">AI for Research and Insights</a> <span>Google</span></li>
-          <li><a href="https://coursera.org/verify/DXIK4HJ1QZ8V">AI for Writing and Communicating</a> <span>Google</span></li>
-          <li><a href="https://coursera.org/verify/GKXG5556LCXM">AI for Content Creation</a> <span>Google</span></li>
-          <li><a href="https://coursera.org/verify/I8OQU0PHDE4E">AI for Brainstorming and Planning</a> <span>Google</span></li>
-        </ul>
-      </details>
     </section>
 
-    <section id="chi-sono" class="band">
-      <h2>Chi sono, fuori dal codice</h2>
-      <p>
-        Faccio kickboxing agonistico con Federkombat, point fight. A Jesolo,
-        nel 2025, ho fatto due tornei nello stesso giorno e sono arrivato
-        terzo e quarto. Nel 2026, all'Europeo in Grecia, primo. Per un breve
-        periodo ho anche allenato i bambini in palestra.
+    <section id="chi-sono" class="block">
+      <h2 class="sec-title"><span class="sec-num">06</span> Fuori dal codice</h2>
+      <div class="fight">
+        <p class="fight-big">1°<span>Europeo in Grecia, 2026</span></p>
+        <p class="fight-big">3° e 4°<span>Jesolo 2025, due tornei lo stesso giorno</span></p>
+      </div>
+      <p class="big-text">
+        Faccio kickboxing agonistico con Federkombat, point fight. Per un
+        breve periodo ho anche allenato i bambini in palestra. Il cantiere e
+        la palestra mi hanno insegnato la stessa cosa dei progetti per i
+        clienti: le scadenze sono vere, e il lavoro si vede.
       </p>
-      <p>
-        Il cantiere e la palestra mi hanno insegnato la stessa cosa dei
-        progetti per i clienti: le scadenze sono vere, e il lavoro si vede.
-        La domenica, se c'è la Formula 1, tifo Ferrari. Sì, lo so.
-      </p>
+      <p class="ferrari">La domenica, se c'è la Formula 1, tifo <strong>Ferrari</strong>. Sì, lo so.</p>
     </section>
 
-    <section id="contatti" class="contact">
-      <h2>Contatti</h2>
-      <p>
-        Cerco un lavoro o uno stage in cui imparare sul campo. Se hai un
-        sito da fare o una proposta, scrivimi una mail e ti rispondo io.
+    <section id="contatti" class="block contact">
+      <h2 class="sec-title"><span class="sec-num">07</span> Contatti</h2>
+      <p class="big-text">
+        Cerco un lavoro o uno stage in cui imparare sul campo. Se hai un sito
+        da fare o una proposta, scrivimi una mail e ti rispondo io.
       </p>
-      <p class="actions">
-        <a class="button" href="mailto:nicolas.materazzetti@gmail.com">nicolas.materazzetti@gmail.com</a>
-        <a class="button ghost" href="https://github.com/RedNixer">GitHub</a>
-      </p>
+      <p class="mail-line"><a href="mailto:nicolas.materazzetti@gmail.com">nicolas.materazzetti@gmail.com</a></p>
       <ul class="links">
-        <li><a href="https://github.com/RedNixer">GitHub — @rednixer</a></li>
-        <li><a href="https://www.instagram.com/_nicky.07__/">Instagram — @_nicky.07__</a></li>
+        <li><a href="https://github.com/RedNixer">GitHub — @rednixer ↗</a></li>
+        <li><a href="https://www.instagram.com/_nicky.07__/">Instagram — @_nicky.07__ ↗</a></li>
         <li>Frascati (RM)</li>
       </ul>
     </section>
@@ -267,6 +284,6 @@
     <p><a href="https://github.com/RedNixer/portfolio">Codice di questo sito</a></p>
   </footer>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
