@@ -136,11 +136,11 @@ function viewPanoramica(){
     '</section>'+
     '<div class="two-col"><section class="panel"><h2>Prossimi appuntamenti</h2>'+
       (prossimi.length?'<div class="booking-list">'+prossimi.map(b=>bookingRow(b,true)).join('')+'</div>':'<p class="empty">Nessun appuntamento in programma.</p>')+
-      '</section><section class="panel"><h2>Incassi ultimi 7 giorni</h2><div class="chart">'+chart+'</div>'+
-      '<h2 style="margin-top:22px">Azioni rapide</h2><div class="actions">'+
+      '</section><div class="stack"><section class="panel"><h2>Incassi ultimi 7 giorni</h2><div class="chart">'+chart+'</div></section>'+
+      '<section class="panel"><h2>Azioni rapide</h2><div class="actions">'+
       '<button class="btn" data-act="goto" data-view="prenotazioni">Vedi calendario</button>'+
       '<button class="btn" data-act="new-payment">Registra pagamento</button>'+
-      '<button class="btn" data-act="export-csv">Esporta pagamenti CSV</button></div></section></div>';
+      '<button class="btn" data-act="export-csv">Esporta pagamenti CSV</button></div></section></div></div>';
 }
 function rangeBookings(){
   const today=new Date(), t=iso(today);
