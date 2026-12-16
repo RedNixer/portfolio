@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard prenotazioni — demo gestionale</title>
+  <meta name="description" content="Demo di dashboard per gestire clienti, prenotazioni, servizi e pagamenti di un'attività locale.">
+  <meta name="theme-color" content="#faf8f4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">R</span>
+        <div>
+          <strong id="brand-name">La mia attività</strong>
+          <small>Dashboard prenotazioni</small>
+        </div>
+      </div>
+      <nav class="side-nav" aria-label="Sezioni dashboard">
+        <button type="button" data-view="panoramica" class="nav-btn active">Panoramica</button>
+        <button type="button" data-view="prenotazioni" class="nav-btn">Prenotazioni <span class="nav-count" id="nav-pending"></span></button>
+        <button type="button" data-view="clienti" class="nav-btn">Clienti</button>
+        <button type="button" data-view="servizi" class="nav-btn">Servizi</button>
+        <button type="button" data-view="pagamenti" class="nav-btn">Pagamenti</button>
+        <button type="button" data-view="impostazioni" class="nav-btn">Impostazioni</button>
+      </nav>
+      <p class="side-note">Demo: i dati restano salvati in questo browser. Per l'uso vero serve database e login.</p>
+      <a class="side-back" href="../../">← Torna al portfolio</a>
+    </aside>
+
+    <main class="main" id="main" tabindex="-1"></main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Sezioni dashboard">
+    <button type="button" data-view="panoramica" class="nav-btn active">Home</button>
+    <button type="button" data-view="prenotazioni" class="nav-btn">Prenota</button>
+    <button type="button" data-view="clienti" class="nav-btn">Clienti</button>
+    <button type="button" data-view="servizi" class="nav-btn">Servizi</button>
+    <button type="button" data-view="pagamenti" class="nav-btn">Pagamenti</button>
+    <button type="button" data-view="impostazioni" class="nav-btn">Altro</button>
+  </nav>
+
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <h2 id="modal-title">Modifica</h2>
+        <button type="button" class="icon-btn" id="modal-close" aria-label="Chiudi">×</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js?v=1"></script>
+</body>
+</html>
