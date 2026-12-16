@@ -32,12 +32,25 @@ h1,h2,h3{font-family:Archivo,Arial,sans-serif;line-height:1.15;margin:0}
 .page-head h1{font-size:32px}
 .page-head p{margin:6px 0 0;color:var(--muted)}
 .actions{display:flex;flex-wrap:wrap;gap:10px}
-.btn{min-height:46px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:10px 16px;font-weight:900;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.btn:hover{border-color:#cbbfa9}
-.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
-.btn.primary:hover{background:var(--red-dark)}
-.btn.danger{color:var(--red-dark)}
-.btn.small{min-height:44px;padding:8px 12px;font-size:14px}
+.btn{min-height:46px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:10px 16px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.btn:hover{background:#fbf8f1;border-color:#d8cbb6}
+.btn:focus-visible,.name-btn:focus-visible,.nav-btn:focus-visible,.icon-btn:focus-visible{outline:3px solid rgba(200,16,46,.35);outline-offset:2px}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff;font-weight:900}
+.btn.primary:hover{background:var(--red-dark);border-color:var(--red-dark)}
+.btn.ghost{background:#fff;border-color:var(--line);color:#4a4239}
+.btn.ghost:hover{background:#fbf8f1;color:var(--ink)}
+.btn.ghost.whatsapp{color:#17603e}
+.btn.ghost.whatsapp:hover{background:#eef7f1;border-color:#bcdcc9}
+.btn.edit{color:#5c5348}
+.btn.delete{background:transparent;border-color:transparent;color:#b3545f;font-weight:700}
+.btn.delete:hover{background:#fdeef0;border-color:transparent;color:var(--red-dark)}
+.btn.danger-ghost{background:#fff;border-color:#ecc3c9;color:var(--red-dark)}
+.btn.danger-ghost:hover{background:#fdeef0;border-color:#e0a3ad}
+.btn.small{min-height:44px;padding:8px 13px;font-size:14px}
+.btn .ic{width:17px;height:17px;flex:none;fill:currentColor}
+.btn.whatsapp .ic{fill:#1d7a4f}
+.name-btn{border:0;background:transparent;color:var(--ink);font-weight:900;min-height:44px;padding:8px 2px;text-align:left}
+.name-btn:hover{color:var(--red-dark)}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:18px}
 .panel h2{font-size:21px;margin-bottom:14px}
 .grid-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
@@ -65,8 +78,9 @@ label small{font-weight:400;color:var(--muted)}
 table{width:100%;border-collapse:collapse}
 th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
-.row-actions{display:flex;flex-wrap:wrap;gap:6px}
-.link-btn{border:0;background:transparent;color:var(--red-dark);font-weight:900;min-height:44px;padding:8px 6px;text-decoration:underline}
+.row-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row-actions .delete{margin-left:6px;padding-left:13px;border-left:1px solid var(--line);border-radius:0 10px 10px 0}
+.row-actions .delete:first-child{margin-left:0;padding-left:12px;border-left:0;border-radius:10px}
 .status{font-weight:900;font-size:13px;white-space:nowrap}
 .status.attesa{color:var(--amber)} .status.confermata{color:var(--blue)}
 .status.completata{color:var(--green)} .status.annullata,.status.noshow{color:var(--grey)}
@@ -74,9 +88,8 @@ th{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.04
 .empty{padding:26px 10px;text-align:center;color:var(--muted)}
 .booking-list{display:grid;gap:0}
 .booking{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:14px;padding:15px 0;border-bottom:1px solid var(--line);align-items:start}
-.booking .row-actions{max-width:300px;justify-content:flex-end}
-.booking .btn.small{padding:7px 10px}
-.booking .link-btn{padding:8px 4px}
+.booking .row-actions{max-width:360px;justify-content:flex-end}
+.booking .btn.small{padding:8px 12px}
 .booking:last-child{border-bottom:0}
 .booking-time{font-family:Archivo;font-weight:800;font-size:18px}
 .booking-time small{display:block;color:var(--muted);font-family:Lato;font-weight:700;font-size:13px}
@@ -147,6 +160,12 @@ th{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.04
   .days{grid-template-columns:repeat(4,minmax(0,1fr))}
   .chart{gap:5px}
   .actions .btn{flex:1}
+  .row-actions{gap:8px}
+  .booking .row-actions .btn.primary{flex:1 1 100%}
+  .booking .row-actions .btn.ghost{flex:1 1 auto}
+  .booking .row-actions .delete{margin-left:auto}
+  td .row-actions .btn.ghost{flex:1 1 auto}
+  td .row-actions .delete{margin-left:auto}
 }
 @media (max-width:420px){
   .grid-stats{grid-template-columns:1fr 1fr;gap:10px}

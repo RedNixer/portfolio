@@ -90,6 +90,15 @@ function render(){
   else main.innerHTML=viewImpostazioni();
   bindView();
 }
+
+const ICONS={
+  chat:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Zm0 16.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-2.7.7.7-2.6-.2-.3A7.2 7.2 0 1 1 12 19.2Zm3.9-5.4c-.2-.1-1.3-.6-1.5-.7-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2a.5.5 0 0 0 0-.5L9.4 8c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.9.9-1.1 2.2-.2 3.9a11.4 11.4 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.3-.5 1.5-1 .2-.6.2-1 .1-1.1 0-.1-.1-.2-.3-.3Z"/></svg>',
+  mail:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.4L4.2 7h15.6L12 12.4Z"/></svg>',
+  phone:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3h3l1.5 4.5-2 1.7a13.4 13.4 0 0 0 5.7 5.7l1.7-2L21 14.4v3A2.6 2.6 0 0 1 18.2 20 16.8 16.8 0 0 1 4 5.8 2.6 2.6 0 0 1 6.6 3Z"/></svg>',
+  pencil:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4.5L20 8.5a2.1 2.1 0 0 0-3-3L5.5 17 4 20Zm2.2-1.6.8-2.2 8.7-8.7 1.4 1.4-8.7 8.7-2.2.8Z"/></svg>',
+  trash:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 2h4v2H4V5h4l1-2Zm-3 6h12l-1 12H7L6 9Zm4 2v8h2v-8h-2Zm4 0v8h2v-8h-2Z"/></svg>',
+  check:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 16.2-4-4L4 13.7l5.5 5.5L20 8.7 18.5 7.2l-9 9Z"/></svg>'
+};
 function head(title,sub,actions){
   return '<div class="page-head"><div><h1>'+esc(title)+'</h1>'+(sub?'<p>'+esc(sub)+'</p>':'')+'</div><div class="actions">'+(actions||'')+'</div></div>';
 }
@@ -98,8 +107,8 @@ function reminderLinks(b){
   const testo='Ciao '+c.nome.split(' ')[0]+', ti ricordo l’appuntamento di '+fmtDate(b.data)+' alle '+b.ora+' per '+serviceName(b.servizioId)+' da '+state.settings.nome+'. A presto!';
   let out='';
   const tel=(c.telefono||'').replace(/[^0-9]/g,'');
-  if(tel) out+='<a class="link-btn" target="_blank" rel="noopener" href="https://wa.me/'+(tel.startsWith('39')?tel:'39'+tel)+'?text='+encodeURIComponent(testo)+'">WhatsApp</a>';
-  if(c.email) out+='<a class="link-btn" href="mailto:'+esc(c.email)+'?subject='+encodeURIComponent('Promemoria appuntamento')+'&body='+encodeURIComponent(testo)+'">Email</a>';
+  if(tel) out+='<a class="btn small ghost whatsapp" target="_blank" rel="noopener" href="https://wa.me/'+(tel.startsWith('39')?tel:'39'+tel)+'?text='+encodeURIComponent(testo)+'">'+ICONS.chat+'WhatsApp</a>';
+  if(c.email) out+='<a class="btn small ghost" href="mailto:'+esc(c.email)+'?subject='+encodeURIComponent('Promemoria appuntamento')+'&body='+encodeURIComponent(testo)+'">'+ICONS.mail+'Email</a>';
   return out;
 }
 function bookingRow(b,showDate){
@@ -108,11 +117,11 @@ function bookingRow(b,showDate){
     '<div><h3>'+esc(clientName(b.clienteId))+'</h3><p>'+esc(serviceName(b.servizioId))+' · '+b.durata+' min'+(s?' · '+money(s.prezzo):'')+'</p>'+
     '<p class="status '+b.stato+'">'+STATI[b.stato]+'</p>'+(b.note?'<p>'+esc(b.note)+'</p>':'')+'</div>'+
     '<div class="row-actions">'+
-      (b.stato==='attesa'?'<button class="btn small" data-act="stato" data-id="'+b.id+'" data-stato="confermata">Conferma</button>':'')+
-      (b.stato==='confermata'?'<button class="btn small" data-act="stato" data-id="'+b.id+'" data-stato="completata">Completa</button>':'')+
+      (b.stato==='attesa'?'<button class="btn small primary" data-act="stato" data-id="'+b.id+'" data-stato="confermata">'+ICONS.check+'Conferma</button>':'')+
+      (b.stato==='confermata'?'<button class="btn small primary" data-act="stato" data-id="'+b.id+'" data-stato="completata">'+ICONS.check+'Completa</button>':'')+
       reminderLinks(b)+
-      '<button class="link-btn" data-act="edit-booking" data-id="'+b.id+'">Modifica</button>'+
-      '<button class="link-btn" data-act="del-booking" data-id="'+b.id+'">Elimina</button>'+
+      '<button class="btn small ghost edit" data-act="edit-booking" data-id="'+b.id+'">'+ICONS.pencil+'Modifica</button>'+
+      '<button class="btn small delete" data-act="del-booking" data-id="'+b.id+'" aria-label="Elimina prenotazione">'+ICONS.trash+'Elimina</button>'+
     '</div></article>';
 }
 function viewPanoramica(){
@@ -192,10 +201,10 @@ function viewClienti(){
   const list=state.clients.filter(c=>(c.nome+' '+c.telefono+' '+c.email).toLowerCase().includes(q))
     .sort((a,b)=>a.nome.localeCompare(b.nome,'it'));
   const rows=list.map(c=>{ const st=clientStats(c.id);
-    return '<tr><td data-label="Cliente"><button class="link-btn" data-act="open-client" data-id="'+c.id+'">'+esc(c.nome)+'</button></td>'+
+    return '<tr><td data-label="Cliente"><button class="name-btn" data-act="open-client" data-id="'+c.id+'">'+esc(c.nome)+'</button></td>'+
     '<td data-label="Telefono">'+esc(c.telefono||'—')+'</td><td data-label="Visite">'+st.visite+'</td><td data-label="Spesa totale">'+money(st.spesa)+'</td>'+
     '<td data-label="Prossimo appuntamento">'+(st.prossima?esc(fmtDate(st.prossima.data))+' '+esc(st.prossima.ora):'—')+'</td>'+
-    '<td class="no-label"><div class="row-actions"><button class="link-btn" data-act="edit-client" data-id="'+c.id+'">Modifica</button><button class="link-btn" data-act="del-client" data-id="'+c.id+'">Elimina</button></div></td></tr>';
+    '<td class="no-label"><div class="row-actions"><button class="btn small ghost edit" data-act="edit-client" data-id="'+c.id+'">'+ICONS.pencil+'Modifica</button><button class="btn small delete" data-act="del-client" data-id="'+c.id+'" aria-label="Elimina cliente">'+ICONS.trash+'Elimina</button></div></td></tr>';
   }).join('');
   return head('Clienti',state.clients.length+' schede in archivio.','<button class="btn primary" data-act="new-client">+ Nuovo cliente</button>')+
     '<div class="toolbar"><input type="search" id="f-client" placeholder="Cerca per nome, telefono o email…" value="'+esc(filters.clientQ)+'"></div>'+
@@ -210,10 +219,10 @@ function viewClienteDettaglio(id){
       '<p><strong>Telefono:</strong> '+esc(c.telefono||'—')+'<br><strong>Email:</strong> '+esc(c.email||'—')+'</p>'+
       (c.note?'<p><strong>Note:</strong> '+esc(c.note)+'</p>':'')+
       '<div class="contact-links">'+
-        (c.telefono?'<a class="btn small" href="tel:'+esc(c.telefono.replace(/\s/g,''))+'">Chiama</a>':'')+
-        (tel?'<a class="btn small" target="_blank" rel="noopener" href="https://wa.me/'+(tel.startsWith('39')?tel:'39'+tel)+'">WhatsApp</a>':'')+
-        (c.email?'<a class="btn small" href="mailto:'+esc(c.email)+'">Email</a>':'')+
-      '</div></div><div class="row-actions"><button class="btn" data-act="edit-client" data-id="'+c.id+'">Modifica</button><button class="btn danger" data-act="del-client" data-id="'+c.id+'">Elimina</button></div></div>'+
+        (c.telefono?'<a class="btn small ghost" href="tel:'+esc(c.telefono.replace(/\s/g,''))+'">'+ICONS.phone+'Chiama</a>':'')+
+        (tel?'<a class="btn small ghost whatsapp" target="_blank" rel="noopener" href="https://wa.me/'+(tel.startsWith('39')?tel:'39'+tel)+'">'+ICONS.chat+'WhatsApp</a>':'')+
+        (c.email?'<a class="btn small ghost" href="mailto:'+esc(c.email)+'">'+ICONS.mail+'Email</a>':'')+
+      '</div></div><div class="row-actions"><button class="btn ghost edit" data-act="edit-client" data-id="'+c.id+'">'+ICONS.pencil+'Modifica</button><button class="btn delete" data-act="del-client" data-id="'+c.id+'">'+ICONS.trash+'Elimina</button></div></div>'+
       '<div class="kv"><div><span>Visite completate</span><strong>'+st.visite+'</strong></div><div><span>Spesa totale</span><strong>'+money(st.spesa)+'</strong></div><div><span>Prenotazioni</span><strong>'+st.storico.length+'</strong></div></div>'+
       '<h2>Storico prenotazioni</h2>'+(st.storico.length?'<div class="booking-list">'+st.storico.map(b=>bookingRow(b,true)).join('')+'</div>':'<p class="empty">Nessuna prenotazione per questo cliente.</p>')+
     '</section>';
@@ -223,7 +232,7 @@ function viewServizi(){
     const n=state.bookings.filter(b=>b.servizioId===s.id).length;
     return '<tr><td data-label="Servizio"><strong>'+esc(s.nome)+'</strong></td><td data-label="Durata">'+s.durata+' min</td><td data-label="Prezzo">'+money(s.prezzo)+'</td>'+
     '<td data-label="Stato">'+(s.attivo?'<span class="status completata">Attivo</span>':'<span class="status annullata">Disattivato</span>')+'</td><td data-label="Prenotazioni">'+n+'</td>'+
-    '<td class="no-label"><div class="row-actions"><button class="link-btn" data-act="edit-service" data-id="'+s.id+'">Modifica</button><button class="link-btn" data-act="del-service" data-id="'+s.id+'">Elimina</button></div></td></tr>';
+    '<td class="no-label"><div class="row-actions"><button class="btn small ghost edit" data-act="edit-service" data-id="'+s.id+'">'+ICONS.pencil+'Modifica</button><button class="btn small delete" data-act="del-service" data-id="'+s.id+'" aria-label="Elimina servizio">'+ICONS.trash+'Elimina</button></div></td></tr>';
   }).join('');
   return head('Servizi','Listino usato nelle prenotazioni e nei pagamenti.','<button class="btn primary" data-act="new-service">+ Nuovo servizio</button>')+
     '<section class="panel"><table><thead><tr><th>Servizio</th><th>Durata</th><th>Prezzo</th><th>Stato</th><th>Prenotazioni</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></section>';
@@ -237,7 +246,7 @@ function viewPagamenti(){
   const totMese=state.payments.filter(p=>p.data.startsWith(month)).reduce((a,p)=>a+Number(p.importo),0);
   const rows=list.map(p=>'<tr><td data-label="Data">'+esc(fmtDate(p.data))+'</td><td data-label="Cliente">'+esc(clientName(p.clienteId))+'</td>'+
     '<td data-label="Nota">'+esc(p.nota||'—')+'</td><td data-label="Metodo">'+METODI[p.metodo]+'</td><td data-label="Importo"><strong>'+money(p.importo)+'</strong></td>'+
-    '<td class="no-label"><button class="link-btn" data-act="del-payment" data-id="'+p.id+'">Elimina</button></td></tr>').join('');
+    '<td class="no-label"><div class="row-actions"><button class="btn small delete" data-act="del-payment" data-id="'+p.id+'" aria-label="Elimina pagamento">'+ICONS.trash+'Elimina</button></div></td></tr>').join('');
   return head('Pagamenti','Incassi registrati e export per la contabilità.',
     '<button class="btn" data-act="export-csv">Esporta CSV</button><button class="btn primary" data-act="new-payment">+ Registra pagamento</button>')+
     '<section class="grid-stats"><div class="stat"><span>Incasso oggi</span><strong>'+money(totOggi)+'</strong></div>'+
@@ -260,7 +269,7 @@ function viewImpostazioni(){
       '<div class="full"><label>Giorni chiusi</label><div class="days">'+days+'</div></div>'+
     '</div><div class="form-actions"><button class="btn primary" type="submit">Salva impostazioni</button></div></form></section>'+
     '<section class="panel"><h2>Dati demo</h2><p>In questa demo i dati restano salvati <strong>solo in questo browser</strong>: se cambi telefono o cancelli i dati del browser, spariscono. Per l’uso vero con più persone serve un database online e un login per l’attività.</p>'+
-    '<div class="actions"><button class="btn danger" data-act="reset-demo">Ripristina dati demo</button></div></section>';
+    '<div class="actions"><button class="btn danger-ghost" data-act="reset-demo">'+ICONS.trash+'Ripristina dati demo</button></div></section>';
 }
 
 /* ---------- Modali e form ---------- */
@@ -295,7 +304,7 @@ function bookingForm(b,prefill){
     if(!data.clienteId||!data.servizioId||!data.data||!data.ora){ showWarn('Compila cliente, servizio, data e ora.'); return; }
     const warnings=bookingWarnings(data,e.target.dataset.id);
     if(warnings.length&&!e.target.dataset.force){
-      showWarn(warnings.join('<br>')+'<br><br><button type="button" class="btn small" id="force-save">Salva comunque</button>');
+      showWarn(warnings.join('<br>')+'<br><br><button type="button" class="btn small primary" id="force-save">Salva comunque</button>');
       document.getElementById('force-save').addEventListener('click',()=>{ e.target.dataset.force='1'; e.target.requestSubmit(); });
       return;
     }
