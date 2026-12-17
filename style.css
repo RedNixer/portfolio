@@ -17,7 +17,7 @@ main{max-width:1180px;margin:0 auto;padding:0 20px}
 
 /* header */
 .top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:20px;
-  padding:12px 20px;background:rgba(250,248,244,.92);backdrop-filter:blur(8px);
+  padding:12px 20px;background:#faf8f4;
   border-bottom:1px solid var(--line)}
 .logo img{display:block;height:32px;width:auto}
 .menu-btn{margin-left:auto;font:inherit;font-weight:700;background:none;
