@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Lato:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
   <header class="top">
@@ -30,11 +30,21 @@
     </nav>
   </header>
 
+  <div class="scroll-progress" aria-hidden="true"><i id="scroll-progress"></i></div>
   <main>
     <section class="hero" id="home">
       <div class="hero-bg" aria-hidden="true" data-parallax="0.12">REDNIXER</div>
       <div class="hero-inner">
         <div class="hero-text" data-reveal>
+        <div class="term3d-wrap" aria-hidden="true">
+          <div class="term3d" id="term3d">
+            <img src="rednixer-icon.svg" alt="">
+            <img src="rednixer-icon.svg" alt="">
+            <img src="rednixer-icon.svg" alt="">
+            <img src="rednixer-icon.svg" alt="">
+          </div>
+          <span>REDNIXER</span>
+        </div>
           <h1>Ciao, sono <span class="name">Nicolas</span>.<br>Costruisco siti web<br>e applicazioni.</h1>
           <p class="lead">
             Lavoro come freelance con il nome WebHelpFacile dal 2019, studio
@@ -250,7 +260,7 @@
         ed è online in pochi giorni. Scorri e aprili come li vedrebbero i
         tuoi clienti.
       </p>
-      <div class="tpl-strip" data-reveal>
+      <div class="tpl-scroll" id="tpl-scroll"><div class="tpl-sticky"><div class="tpl-strip" id="tpl-strip" data-reveal>
         <a class="tpl" href="templates/pizzeria/" target="_blank" rel="noopener">
           <span class="browser mini"><span class="browser-bar"><span></span><span></span><span></span><em>Pizzeria Da Gennaro</em></span>
           <span class="shot"><img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Frednixer.github.io%2Fportfolio%2Ftemplates%2Fpizzeria%2F?w=1200" alt="Schermata della demo pizzeria" loading="lazy"></span></span>
@@ -293,7 +303,7 @@
           <span class="tpl-name">Dashboard prenotazioni</span>
           <span class="tpl-desc">Clienti, calendario, servizi e pagamenti per la tua attività</span>
         </a>
-      </div>
+      </div></div></div>
       <p class="tpl-note" data-reveal>Al sito posso aggiungere la dashboard per gestire clienti e prenotazioni: provala, è una demo funzionante. Ti piace uno di questi, o vuoi qualcosa di diverso per la tua attività? <a href="#contatti">Scrivimi</a> e ti dico quanto costa metterlo online con i tuoi dati.</p>
     </section>
 
@@ -389,6 +399,6 @@
     <p><a href="https://github.com/RedNixer/portfolio">Codice di questo sito</a></p>
   </footer>
 
-  <script src="script.js?v=8"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>
