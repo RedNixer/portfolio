@@ -103,7 +103,7 @@
       term.style.filter = '';
       if (term.parentElement) {
         term.parentElement.style.opacity =
-          clamp(hp < 0.65 ? 1 : 1 - (hp - 0.65) / 0.3, 0, 1).toFixed(3);
+          clamp(hp < 0.3 ? 1 : 1 - (hp - 0.3) / 0.25, 0, 1).toFixed(3);
       }
     }
 
