@@ -68,7 +68,7 @@
     ticking = false;
     var vh = window.innerHeight;
     var small = window.innerWidth < 760;
-    var amt = small ? 0.45 : 1; // telefono: effetti ridotti ma presenti
+    var amt = small ? 0.62 : 1; // telefono: ridotti rispetto a PC, ma spinti
     var sy = window.scrollY || 0;
 
     // Barra di avanzamento lettura.
@@ -77,19 +77,29 @@
       progress.style.width = (max > 0 ? clamp(sy / max, 0, 1) * 100 : 0) + '%';
     }
 
-    // Logo terminale 3D: ruota seguendo lo scroll della hero.
+    // Logo terminale 3D: giro ampio e continuo con lo scroll della hero,
+    // strati profondi e ombra dinamica che segue la rotazione.
     if (term) {
-      var hp = clamp(sy / (vh * 0.9), 0, 1);
-      term.style.transform = 'rotateY(' + (-22 + hp * 52).toFixed(1) +
-        'deg) rotateX(' + (10 - hp * 16).toFixed(1) + 'deg)';
+      var hp = clamp(sy / (vh * 0.75), 0, 1);
+      var ry = (-58 + hp * 176) * (small ? 0.72 : 1);
+      var rx = (20 - hp * 34) * (small ? 0.72 : 1);
+      term.style.transform = 'translateY(' + (hp * -26 * amt).toFixed(1) +
+        'px) rotateY(' + ry.toFixed(1) + 'deg) rotateX(' + rx.toFixed(1) +
+        'deg) scale(' + (1 + Math.sin(hp * Math.PI) * 0.16).toFixed(3) + ')';
+      term.style.filter = 'drop-shadow(' + (Math.sin(ry * Math.PI / 180) * -22).toFixed(1) +
+        'px ' + (18 + hp * 22).toFixed(1) + 'px 18px rgba(29,26,22,.38))';
     }
 
-    // Parallasse hero.
+    // Parallasse hero a velocità diverse: scritta, foto, titolo, numeri.
     if (sy < vh * 1.2) {
       parallaxEls.forEach(function (el) {
         var f = parseFloat(el.getAttribute('data-parallax')) || 0;
-        el.style.transform = 'translateY(' + (sy * f).toFixed(1) + 'px)';
+        el.style.transform = 'translateY(' + (sy * f * amt).toFixed(1) + 'px)';
       });
+      var h1 = document.querySelector('.hero h1');
+      if (h1) h1.style.transform = 'translateY(' + (sy * -0.07 * amt).toFixed(1) + 'px)';
+      var stats = document.querySelector('.stats');
+      if (stats) stats.style.transform = 'translateY(' + (sy * 0.1 * amt).toFixed(1) + 'px)';
     }
 
     // Viaggio nei progetti: continuo, legato al centro del viewport.
@@ -103,16 +113,26 @@
       var text = proj.querySelector('.project-text');
       if (visual) {
         visual.style.transform =
-          'translateY(' + (p * 44 * amt).toFixed(1) + 'px) rotateX(' +
-          (p * 9 * amt).toFixed(2) + 'deg) rotateY(' +
-          (flip * p * 13 * amt).toFixed(2) + 'deg) scale(' +
-          (1 - a * 0.07).toFixed(3) + ')';
-        visual.style.opacity = (1 - a * 0.38).toFixed(3);
+          'translateY(' + (p * 86 * amt).toFixed(1) + 'px) translateZ(' +
+          (-a * 170 * amt).toFixed(1) + 'px) rotateX(' +
+          (p * 17 * amt).toFixed(2) + 'deg) rotateY(' +
+          (flip * p * 26 * amt).toFixed(2) + 'deg) rotateZ(' +
+          (flip * p * 2.2 * amt).toFixed(2) + 'deg) scale(' +
+          (1 - a * 0.15).toFixed(3) + ')';
+        visual.style.opacity = (1 - a * 0.45).toFixed(3);
       }
       if (text) {
-        text.style.transform = 'translateY(' + (p * 22 * amt).toFixed(1) +
-          'px) scale(' + (1 - a * 0.03).toFixed(3) + ')';
-        text.style.opacity = (1 - a * 0.3).toFixed(3);
+        // Testo in controfase evidente rispetto all'immagine.
+        text.style.transform = 'translateY(' + (-p * 42 * amt).toFixed(1) +
+          'px) translateX(' + (flip * -p * 18 * amt).toFixed(1) +
+          'px) scale(' + (1 - a * 0.05).toFixed(3) + ')';
+        text.style.opacity = (1 - a * 0.35).toFixed(3);
+        var num = text.querySelector('.num');
+        if (num) {
+          num.style.transform = 'translateY(' + (-p * 74 * amt).toFixed(1) +
+            'px) scale(' + (1 + a * 1.5).toFixed(3) + ')';
+          num.style.opacity = (0.35 + a * 0.65).toFixed(3);
+        }
       }
     });
 
@@ -122,9 +142,11 @@
       if (r.bottom < 0 || r.top > vh) return;
       var p = clamp(((r.top + r.height / 2) - vh / 2) / vh, -1, 1);
       var a = Math.abs(p);
-      el.style.transform = 'translateY(' + (p * 30 * amt).toFixed(1) +
-        'px) scale(' + (1.06 - a * 0.12).toFixed(3) + ')';
-      el.style.opacity = (1 - a * 0.35).toFixed(3);
+      el.style.transform = 'translateY(' + (p * 58 * amt).toFixed(1) +
+        'px) translateZ(' + ((1 - a) * 90 * amt).toFixed(1) +
+        'px) rotateX(' + (p * 11 * amt).toFixed(2) +
+        'deg) scale(' + (1.14 - a * 0.24).toFixed(3) + ')';
+      el.style.opacity = (1 - a * 0.42).toFixed(3);
     });
 
     // Template: traslazione orizzontale guidata dallo scroll (solo >=760px).
@@ -135,12 +157,42 @@
       var tp = clamp((76 - rect.top) / span, 0, 1);
       tplStrip.style.transform = 'translateX(' + (-travel * tp).toFixed(1) + 'px)';
     }
+
+    // Anteprime galleria in 3D secondo la posizione (PC pinnata e swipe mobile).
+    if (tplStrip) {
+      var vw = window.innerWidth;
+      list('.tpl').forEach(function (card) {
+        var cr = card.getBoundingClientRect();
+        if (cr.right < -80 || cr.left > vw + 80) return;
+        var d = clamp(((cr.left + cr.width / 2) - vw / 2) / (vw / 2), -1, 1);
+        var ad = Math.abs(d);
+        card.style.transform = 'translateY(' + (ad * 26 * amt).toFixed(1) +
+          'px) translateZ(' + (-ad * 150 * amt).toFixed(1) +
+          'px) rotateY(' + (-d * 21 * amt).toFixed(2) +
+          'deg) scale(' + (1 - ad * 0.13).toFixed(3) + ')';
+        card.style.opacity = (1 - ad * 0.3).toFixed(3);
+      });
+    }
+
+    // Contatti: email che sale in primo piano.
+    var mail = document.querySelector('.mail a');
+    if (mail) {
+      var mr = mail.getBoundingClientRect();
+      if (mr.bottom > 0 && mr.top < vh) {
+        var mp = clamp(((mr.top + mr.height / 2) - vh / 2) / vh, -1, 1);
+        var ma = Math.abs(mp);
+        mail.style.transform = 'translateY(' + (mp * 40 * amt).toFixed(1) +
+          'px) scale(' + (1.07 - ma * 0.13).toFixed(3) + ')';
+        mail.style.opacity = (1 - ma * 0.35).toFixed(3);
+      }
+    }
   }
 
   function requestTick() {
     if (!ticking) { ticking = true; requestAnimationFrame(update); }
   }
   window.addEventListener('scroll', requestTick, { passive: true });
+  if (tplStrip) tplStrip.addEventListener('scroll', requestTick, { passive: true });
   window.addEventListener('resize', function () { layoutTpl(); requestTick(); });
   window.addEventListener('load', function () { layoutTpl(); requestTick(); });
   layoutTpl();
