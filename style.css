@@ -19,7 +19,7 @@ main{max-width:1180px;margin:0 auto;padding:0 20px}
 .top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:20px;
   padding:12px 20px;background:rgba(250,248,244,.92);backdrop-filter:blur(8px);
   border-bottom:1px solid var(--line)}
-.logo img{height:32px;width:auto}
+.logo img{display:block;height:32px;width:auto}
 .menu-btn{margin-left:auto;font:inherit;font-weight:700;background:none;
   border:2px solid var(--ink);border-radius:4px;padding:6px 14px;cursor:pointer}
 #nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);
@@ -310,14 +310,11 @@ section[id]{scroll-margin-top:78px}
 /* scrollytelling 3D */
 .scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:transparent;pointer-events:none}
 .scroll-progress i{display:block;height:100%;width:0;background:var(--red)}
-.term3d-wrap{display:flex;align-items:center;gap:16px;margin:0 0 26px;perspective:480px}
+.term3d-wrap{display:flex;align-items:center;gap:16px;margin:0 0 26px;perspective:1000px}
 .term3d-wrap>span{font-family:Archivo,Helvetica,Arial,sans-serif;font-weight:900;letter-spacing:.22em;font-size:14px;color:var(--muted)}
-.term3d{position:relative;width:94px;height:94px;transform-style:preserve-3d;will-change:transform;flex:none}
-.term3d img{position:absolute;inset:0;width:100%;height:100%;border-radius:17px}
-.term3d img:nth-child(1){transform:translateZ(-42px);filter:brightness(.4)}
-.term3d img:nth-child(2){transform:translateZ(-28px);filter:brightness(.58)}
-.term3d img:nth-child(3){transform:translateZ(-14px);filter:brightness(.78)}
-.term3d img:nth-child(4){transform:translateZ(0);box-shadow:0 34px 48px -16px rgba(29,26,22,.55)}
+.term3d{position:relative;width:84px;height:84px;transform-style:preserve-3d;will-change:transform,opacity;flex:none}
+.term3d::before{content:"";position:absolute;inset:0;border-radius:18px;background:#0f1115;transform:translateZ(-10px)}
+.term3d img{display:block;width:100%;height:100%;border-radius:18px;box-shadow:0 18px 32px -14px rgba(29,26,22,.45)}
 .project{perspective:760px}
 .project .visual,.project-text{will-change:transform,opacity}
 .results{perspective:640px}
@@ -338,7 +335,7 @@ section[id]{scroll-margin-top:78px}
     width:max-content;max-width:none;gap:44px}
 }
 @media(max-width:759px){
-  .term3d{width:72px;height:72px}
+  .term3d{width:64px;height:64px}
   .term3d-wrap{margin-bottom:20px}
 }
 @media (prefers-reduced-motion: reduce){

@@ -89,21 +89,21 @@
       progress.style.width = (max > 0 ? clamp(sy / max, 0, 1) * 100 : 0) + '%';
     }
 
-    // Logo terminale 3D: a scroll 0 intero e riconoscibile (-24°),
-    // ruota forte scorrendo (-24° -> +96°), scende leggermente invece
-    // di salire sotto l'header e si dissolve pulito a fine hero.
+    // Logo terminale: una sola immagine, dritta e nitida a scroll 0.
+    // Scorrendo si inclina in modo limitato (max 28°/10°, mai di taglio)
+    // e si dissolve pulito a fine hero, senza finire sotto l'header.
     if (term) {
       var hp = clamp(sy / (vh * 0.75), 0, 1);
-      var ry = (-24 + hp * 120) * (small ? 0.8 : 1);
-      var rx = (12 - hp * 22) * (small ? 0.8 : 1);
-      term.style.transform = 'translateY(' + (hp * 34 * amt).toFixed(1) +
+      var swing = Math.sin(hp * Math.PI);
+      var ry = swing * 28 * (small ? 0.75 : 1);
+      var rx = swing * -10 * (small ? 0.75 : 1);
+      term.style.transform = 'translateY(' + (hp * 20 * amt).toFixed(1) +
         'px) rotateY(' + ry.toFixed(1) + 'deg) rotateX(' + rx.toFixed(1) +
-        'deg) scale(' + (1 + Math.sin(hp * Math.PI) * 0.12 - hp * 0.08).toFixed(3) + ')';
-      term.style.filter = 'drop-shadow(' + (Math.sin(ry * Math.PI / 180) * -22).toFixed(1) +
-        'px ' + (18 + hp * 22).toFixed(1) + 'px 18px rgba(29,26,22,.38))';
+        'deg) scale(' + (1 + swing * 0.04).toFixed(3) + ')';
+      term.style.filter = '';
       if (term.parentElement) {
         term.parentElement.style.opacity =
-          (hp < 0.6 ? 1 : 1 - (hp - 0.6) / 0.3).toFixed(3);
+          clamp(hp < 0.65 ? 1 : 1 - (hp - 0.65) / 0.3, 0, 1).toFixed(3);
       }
     }
 
