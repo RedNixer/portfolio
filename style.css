@@ -162,7 +162,7 @@ main{max-width:1180px;margin:0 auto;padding:0 20px}
 .msg.me{align-self:flex-end;background:#d9fdd3;font-family:"JetBrains Mono",monospace}
 
 /* templates strip */
-.tpl-strip{display:flex;gap:22px;overflow-x:auto;padding:34px 4px 22px;
+.tpl-strip{display:flex;gap:22px;overflow-x:auto;padding:34px 28px 40px 4px;
   scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
 .tpl{flex:0 0 min(78vw,430px);scroll-snap-align:start;text-decoration:none;color:var(--ink)}
 .tpl .browser{transition:transform .35s ease,box-shadow .35s ease}
@@ -325,12 +325,17 @@ section[id]{scroll-margin-top:78px}
 .tpl-scroll{min-width:0}
 .tpl-strip{perspective:900px}
 .tpl{transform-style:preserve-3d;will-change:transform,opacity}
-.project .num{display:inline-block;transform-origin:left center;will-change:transform}
+.project .num{display:inline-block;position:relative;z-index:2;
+  background:var(--bg);padding-right:8px;
+  transform-origin:left center;will-change:transform}
 .mail a{display:inline-block;will-change:transform}
 @media(min-width:760px){
   .js .tpl-scroll{position:relative}
-  .js .tpl-sticky{position:sticky;top:76px;overflow:clip}
-  .js .tpl-strip{overflow:visible;scroll-snap-type:none;will-change:transform;width:max-content;max-width:none}
+  /* sticky centrata in verticale: niente metà viewport vuota sotto */
+  .js .tpl-sticky{position:sticky;top:max(84px,calc(50svh - 232px));overflow:clip}
+  /* gap largo: con la rotazione 3D le schede non si sovrappongono */
+  .js .tpl-strip{overflow:visible;scroll-snap-type:none;will-change:transform;
+    width:max-content;max-width:none;gap:44px}
 }
 @media(max-width:759px){
   .term3d{width:72px;height:72px}

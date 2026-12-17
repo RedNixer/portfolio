@@ -53,15 +53,27 @@
   var progress = document.getElementById('scroll-progress');
   var tplScroll = document.getElementById('tpl-scroll');
   var tplStrip = document.getElementById('tpl-strip');
+  var tplSticky = tplScroll ? tplScroll.querySelector('.tpl-sticky') : null;
+  var tplTravel = 0; // corsa orizzontale, calcolata una volta in layoutTpl
+  var tplTop = 76;   // top sticky effettivo (centrato in viewport via CSS)
   var ticking = false;
 
   // Galleria template: su PC/tablet lo scroll verticale la muove in
   // orizzontale (sezione sticky); su telefono resta lo swipe nativo.
+  // Altezza contenitore = striscia + corsa + 140px di sosta finale:
+  // la traslazione arriva a fine corsa (ultima scheda intera) mentre
+  // la sezione è ancora pinnata, non esattamente al rilascio.
   function layoutTpl() {
     if (!tplScroll || !tplStrip) return;
-    if (window.innerWidth < 760) { tplScroll.style.height = ''; tplStrip.style.transform = ''; return; }
-    var travel = Math.max(0, tplStrip.scrollWidth - tplScroll.clientWidth);
-    tplScroll.style.height = (tplStrip.offsetHeight + travel) + 'px';
+    if (window.innerWidth < 760) {
+      tplTravel = 0;
+      tplScroll.style.height = '';
+      tplStrip.style.transform = '';
+      return;
+    }
+    tplTravel = Math.max(0, tplStrip.offsetWidth - tplScroll.clientWidth);
+    tplScroll.style.height = (tplStrip.offsetHeight + tplTravel + 140) + 'px';
+    if (tplSticky) tplTop = parseFloat(window.getComputedStyle(tplSticky).top) || 76;
   }
 
   function update() {
@@ -77,17 +89,22 @@
       progress.style.width = (max > 0 ? clamp(sy / max, 0, 1) * 100 : 0) + '%';
     }
 
-    // Logo terminale 3D: giro ampio e continuo con lo scroll della hero,
-    // strati profondi e ombra dinamica che segue la rotazione.
+    // Logo terminale 3D: a scroll 0 intero e riconoscibile (-24°),
+    // ruota forte scorrendo (-24° -> +96°), scende leggermente invece
+    // di salire sotto l'header e si dissolve pulito a fine hero.
     if (term) {
       var hp = clamp(sy / (vh * 0.75), 0, 1);
-      var ry = (-58 + hp * 176) * (small ? 0.72 : 1);
-      var rx = (20 - hp * 34) * (small ? 0.72 : 1);
-      term.style.transform = 'translateY(' + (hp * -26 * amt).toFixed(1) +
+      var ry = (-24 + hp * 120) * (small ? 0.8 : 1);
+      var rx = (12 - hp * 22) * (small ? 0.8 : 1);
+      term.style.transform = 'translateY(' + (hp * 34 * amt).toFixed(1) +
         'px) rotateY(' + ry.toFixed(1) + 'deg) rotateX(' + rx.toFixed(1) +
-        'deg) scale(' + (1 + Math.sin(hp * Math.PI) * 0.16).toFixed(3) + ')';
+        'deg) scale(' + (1 + Math.sin(hp * Math.PI) * 0.12 - hp * 0.08).toFixed(3) + ')';
       term.style.filter = 'drop-shadow(' + (Math.sin(ry * Math.PI / 180) * -22).toFixed(1) +
         'px ' + (18 + hp * 22).toFixed(1) + 'px 18px rgba(29,26,22,.38))';
+      if (term.parentElement) {
+        term.parentElement.style.opacity =
+          (hp < 0.6 ? 1 : 1 - (hp - 0.6) / 0.3).toFixed(3);
+      }
     }
 
     // Parallasse hero a velocità diverse: scritta, foto, titolo, numeri.
@@ -129,9 +146,11 @@
         text.style.opacity = (1 - a * 0.35).toFixed(3);
         var num = text.querySelector('.num');
         if (num) {
-          num.style.transform = 'translateY(' + (-p * 74 * amt).toFixed(1) +
-            'px) scale(' + (1 + a * 1.5).toFixed(3) + ')';
-          num.style.opacity = (0.35 + a * 0.65).toFixed(3);
+          // Corsa e scala contenute: il numero resta sopra il titolo
+          // (z-index in CSS) e non ci finisce mai dietro.
+          num.style.transform = 'translateY(' + (-p * 26 * amt).toFixed(1) +
+            'px) scale(' + (1 + a * 0.6).toFixed(3) + ')';
+          num.style.opacity = (0.55 + a * 0.45).toFixed(3);
         }
       }
     });
@@ -150,12 +169,12 @@
     });
 
     // Template: traslazione orizzontale guidata dallo scroll (solo >=760px).
-    if (tplScroll && tplStrip && window.innerWidth >= 760) {
-      var travel = Math.max(0, tplStrip.scrollWidth - tplScroll.clientWidth);
+    // Stessa corsa calcolata in layoutTpl; tp arriva a 1 con 140px di
+    // sosta ancora pinnata, così l'ultima scheda si vede intera.
+    if (tplScroll && tplStrip && window.innerWidth >= 760 && tplTravel > 0) {
       var rect = tplScroll.getBoundingClientRect();
-      var span = Math.max(1, tplScroll.offsetHeight - tplStrip.offsetHeight);
-      var tp = clamp((76 - rect.top) / span, 0, 1);
-      tplStrip.style.transform = 'translateX(' + (-travel * tp).toFixed(1) + 'px)';
+      var tp = clamp((tplTop - rect.top) / tplTravel, 0, 1);
+      tplStrip.style.transform = 'translateX(' + (-tplTravel * tp).toFixed(1) + 'px)';
     }
 
     // Anteprime galleria in 3D secondo la posizione (PC pinnata e swipe mobile).
@@ -166,10 +185,10 @@
         if (cr.right < -80 || cr.left > vw + 80) return;
         var d = clamp(((cr.left + cr.width / 2) - vw / 2) / (vw / 2), -1, 1);
         var ad = Math.abs(d);
-        card.style.transform = 'translateY(' + (ad * 26 * amt).toFixed(1) +
-          'px) translateZ(' + (-ad * 150 * amt).toFixed(1) +
-          'px) rotateY(' + (-d * 21 * amt).toFixed(2) +
-          'deg) scale(' + (1 - ad * 0.13).toFixed(3) + ')';
+        card.style.transform = 'translateY(' + (ad * 22 * amt).toFixed(1) +
+          'px) translateZ(' + (-ad * 110 * amt).toFixed(1) +
+          'px) rotateY(' + (-d * 14 * amt).toFixed(2) +
+          'deg) scale(' + (1 - ad * 0.1).toFixed(3) + ')';
         card.style.opacity = (1 - ad * 0.3).toFixed(3);
       });
     }
@@ -195,6 +214,9 @@
   if (tplStrip) tplStrip.addEventListener('scroll', requestTick, { passive: true });
   window.addEventListener('resize', function () { layoutTpl(); requestTick(); });
   window.addEventListener('load', function () { layoutTpl(); requestTick(); });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { layoutTpl(); requestTick(); });
+  }
   layoutTpl();
   requestTick();
 })();
